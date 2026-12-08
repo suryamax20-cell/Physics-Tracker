@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a10">
+<title>Physics Quest — Class 12 Study Tracker</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#090a10; --panel:#11131d; --card:#151827;
+  --line:rgba(177,184,224,.13); --line-strong:rgba(177,184,224,.24);
+  --txt:#f2f4fc; --dim:#939ab5; --soft:#c8cde0;
+  --cyan:#38e1ff; --violet:#9a7bff; --gold:#ffcf5c; --green:#3ddc84; --pink:#ff5c8a;
+  --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-width:320px; color:var(--txt);
+  font:14.5px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(900px 480px at 10% -8%, rgba(154,123,255,.16), transparent 60%),
+    radial-gradient(800px 460px at 92% 4%, rgba(56,225,255,.12), transparent 60%),
+    var(--bg);
+  overflow-x:hidden;
+}
+button,input,textarea,select{font:inherit;color:inherit}
+.shell{width:min(1100px,calc(100% - 32px));margin:0 auto;padding-bottom:98px}
+
+/* ENTRY GATE */
+.gate{
+  position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:18px;
+  background:radial-gradient(700px 400px at 50% 10%,rgba(56,225,255,.14),transparent 65%),rgba(7,9,15,.95);
+  backdrop-filter:blur(16px);
+}
+.gate.hide{display:none}
+.gate-card{
+  width:min(440px,100%);padding:28px 26px;border-radius:22px;
+  background:linear-gradient(155deg,#181c2e,#101320);
+  border:1px solid rgba(154,123,255,.35);box-shadow:0 28px 90px rgba(0,0,0,.65);text-align:center;
+}
+.gate-logo{
+  width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;margin:0 auto 14px;
+  background:linear-gradient(135deg,rgba(56,225,255,.22),rgba(154,123,255,.28));
+  border:1px solid rgba(103,232,249,.4);box-shadow:0 0 28px rgba(56,225,255,.2);
+}
+.gate-card h2{margin:0 0 6px;font-size:22px}
+.gate-card p{margin:0 0 18px;font-size:13px;color:var(--dim)}
+.gate-form{display:flex;flex-direction:column;gap:10px}
+.gate-form input{
+  width:100%;padding:12px 14px;border-radius:12px;background:#0a0d17;
+  border:1px solid var(--line-strong);font-size:14.5px;text-align:center;outline:none;
+}
+.gate-form input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,225,255,.15)}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(9,10,16,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{width:min(1100px,calc(100% - 32px));margin:0 auto;min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none;background:linear-gradient(145deg,rgba(56,225,255,.22),rgba(154,123,255,.25));border:1px solid rgba(154,123,255,.35)}
+.brand h1{margin:0;font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(90deg,#7ef0ff,#c4b5fd 60%,#ffb3d1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:0;font-size:11px;color:var(--dim)}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.user-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--line-strong);font-size:11.5px;color:#dce9ff;cursor:pointer}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.sync-dot.live{background:var(--green);box-shadow:0 0 8px var(--green)}
+.sync-dot.err{background:var(--pink);box-shadow:0 0 8px var(--pink)}
+
+/* BUTTONS */
+.btn{border:none;border-radius:10px;padding:9px 15px;font-size:12.5px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#67e8f9,#a78bfa);color:#04121f;transition:.18s;box-shadow:0 6px 18px rgba(103,232,249,.2)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(103,232,249,.3)}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--soft);border:1px solid var(--line-strong);box-shadow:none}
+.btn.ghost:hover{color:#fff;border-color:rgba(154,123,255,.45);background:rgba(154,123,255,.08)}
+.btn.danger{background:linear-gradient(135deg,#ff7a8a,#ff5c8a);color:#2a0710;box-shadow:none}
+.btn.small{padding:5px 11px;font-size:11.5px;border-radius:8px}
+.icon-btn{border:1px solid transparent;background:transparent;color:var(--dim);border-radius:8px;width:28px;height:28px;display:grid;place-items:center;cursor:pointer;flex:none}
+.icon-btn:hover{color:#ded5ff;border-color:rgba(154,123,255,.3);background:rgba(154,123,255,.1)}
+
+/* TABS */
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin:18px 0;padding:5px;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:14px;width:max-content;max-width:100%}
+.tabs button{background:transparent;border:none;color:var(--dim);padding:9px 13px;border-radius:10px;font-size:12.5px;font-weight:650;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:#fff}
+.tabs button.active{background:linear-gradient(135deg,rgba(103,232,249,.18),rgba(154,123,255,.26));color:#eaf4ff;box-shadow:inset 0 0 0 1px rgba(154,123,255,.35)}
+.tabpanel{display:none}
+.tabpanel.active{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.85fr);gap:14px;margin-bottom:20px}
+.card{background:linear-gradient(145deg,rgba(21,24,39,.96),rgba(15,17,27,.96));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.overview{padding:22px 24px}
+.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#a99ae4;font-weight:800;display:flex;align-items:center;gap:8px}
+.eyebrow:before{content:"";width:16px;height:1px;background:var(--violet)}
+.overview-line{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:10px 0 4px}
+.overview h2{margin:0;font-size:clamp(21px,3.5vw,29px);letter-spacing:-.03em}
+.big-percent{font-size:clamp(28px,4.5vw,38px);font-weight:850;letter-spacing:-.05em;background:linear-gradient(100deg,#7ef0ff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.overview-copy{font-size:12px;color:var(--dim);margin:2px 0 13px}
+.track{height:10px;background:#20253a;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet) 60%,#f472b6);transition:width .45s ease}
+.overview-meta{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:11.5px;color:var(--dim)}
+.overview-meta strong{color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:16px}
+.stat{padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
+.stat span{display:block;font-size:10px;color:var(--dim)}
+.stat b{display:block;font-size:18px;font-family:ui-monospace,Menlo,monospace;margin-top:2px;color:#e6f4ff}
+.rank-card{padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(150deg,rgba(42,34,68,.84),rgba(16,20,33,.98) 76%)}
+.rank-top{display:flex;justify-content:space-between;align-items:center}
+.rank-label{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:#c1b4ea;font-weight:800}
+.rank-emblem{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:var(--gold);background:rgba(255,207,92,.1);border:1px solid rgba(255,207,92,.25)}
+.rank-num{font-size:50px;font-weight:850;letter-spacing:-.07em;line-height:1;margin:12px 0 4px;background:linear-gradient(130deg,#fff0cb,#dcac5d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rank-title{font-size:13px;font-weight:700;color:#e3d9ff;letter-spacing:.04em;text-transform:uppercase}
+.rank-xp{margin-top:14px}
+.rank-xp .track{height:7px;background:rgba(255,255,255,.1)}
+.rank-xp .fill{background:linear-gradient(90deg,#bd9250,#f6d992)}
+.rank-xp-meta{display:flex;justify-content:space-between;font-size:10.5px;color:#b8b3cc;margin-top:7px;font-family:ui-monospace,Menlo,monospace}
+
+/* STUDY TREE */
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.search{flex:1;min-width:210px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-size:13px;outline:none}
+.search:focus{border-color:rgba(56,225,255,.5)}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);padding:9px 12px;border-radius:11px;font-size:12px;color:var(--dim);cursor:pointer}
+.chip input{accent-color:var(--cyan)}
+.nextup{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:linear-gradient(120deg,rgba(56,225,255,.09),rgba(154,123,255,.12));border:1px solid rgba(103,232,249,.26);border-radius:13px;padding:11px 14px;margin-bottom:16px;font-size:13px}
+.nu-label{font-size:9.5px;letter-spacing:1.6px;color:var(--cyan);font-weight:800}
+
+.unit{background:rgba(15,18,30,.82);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.unit-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;background:rgba(255,255,255,.02);border-bottom:1px solid var(--line)}
+.unit-head h3{margin:0;font-size:14px;color:#dce9ff}
+.unit-prog{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--dim);font-family:ui-monospace,Menlo,monospace}
+.minibar{width:90px;height:6px;border-radius:99px;background:#0a0e1b;border:1px solid var(--line);overflow:hidden}
+.minibar i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .4s ease}
+.chapters{padding:8px}
+.chap{border:1px solid transparent;border-radius:12px;margin:3px 0;overflow:hidden}
+.chap[open]{border-color:var(--line);background:rgba(255,255,255,.015)}
+.chap summary{list-style:none;cursor:pointer;padding:11px 12px;display:flex;align-items:center;gap:10px;outline:none}
+.chap summary::-webkit-details-marker{display:none}
+.chap-info{flex:1;min-width:0}
+.chap-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chap-name{font-size:13px;font-weight:700;color:#e8eeff}
+.chap-status{font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.05);color:var(--dim)}
+.chap-status.done{color:var(--green);background:rgba(61,220,132,.12)}
+.chap-sub{display:flex;align-items:center;gap:9px;margin-top:6px}
+.chap-sub .minibar{width:130px;height:4px}
+.chap-cnt{font-size:10.5px;color:var(--dim);font-family:ui-monospace,Menlo,monospace}
+.chap-chev{font-size:14px;color:var(--dim);transition:transform .2s}
+.chap[open] .chap-chev{transform:rotate(180deg);color:var(--cyan)}
+.chap-body{padding:2px 10px 10px}
+.leafrow{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:9px;border:1px solid transparent;cursor:pointer;margin-top:3px}
+.leafrow:hover{background:#182138;border-color:rgba(177,184,224,.16)}
+.leafrow.done{background:rgba(61,220,132,.05)}
+.leafrow.done .lname{color:#76829e;text-decoration:line-through;text-decoration-color:rgba(61,220,132,.75)}
+.leafrow.flash{animation:flash .35s ease 3;border-color:var(--cyan)}
+@keyframes flash{50%{background:rgba(56,225,255,.22)}}
+.lname{flex:1;min-width:0;font-size:13px}
+.box{width:18px;height:18px;flex:0 0 auto;border-radius:5px;border:2px solid #445374;background:#0d1424;display:grid;place-items:center;cursor:pointer;padding:0}
+.box.on{background:linear-gradient(135deg,var(--cyan),var(--violet));border-color:#7dd3fc}
+.box.on::after{content:'✓';font-size:11px;font-weight:900;color:#04121f}
+.box.part{background:#28405e;border-color:#5b88b8}
+.box.part::after{content:'–';font-size:11px;font-weight:900;color:#fff}
+.tags{display:flex;gap:5px;flex-wrap:wrap;flex:0 0 auto}
+.tag{font-size:10px;padding:1.5px 6px;border-radius:6px;border:1px solid var(--line);color:var(--dim);font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.tag.imp{color:#ffe08a;border-color:#5a4a1e;background:#2a2413}
+.tag.imp.i9,.tag.imp.i10{color:#ffb3b3;border-color:#6b2b2b;background:#2e1616}
+.tag.type{color:#8fd6ff;border-color:#1f3a52;background:#12202e}
+.xpbadge{flex:0 0 auto;font-size:10px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;background:rgba(255,207,92,.08);border:1px solid rgba(255,207,92,.18);padding:2px 6px;border-radius:6px}
+.topic-group{margin-top:4px}
+.topic-head{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:9px;cursor:pointer}
+.topic-head:hover{background:#182138}
+.tname{flex:1;min-width:0;font-size:13.2px;font-weight:650;color:#e3ebff}
+.cnt{font-size:10.5px;color:var(--dim);font-family:ui-monospace,Menlo,monospace}
+.chev{background:none;border:none;color:var(--dim);font-size:12px;cursor:pointer;padding:0 2px;transition:transform .18s}
+.chev.open{transform:rotate(90deg);color:var(--cyan)}
+.subs{margin-left:24px;border-left:2px solid #202c46;padding-left:8px}
+.subs[hidden]{display:none}
+.hide{display:none !important}
+
+/* REVISION / FINAL */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:15px}
+.panel h3{margin:0 0 8px;font-size:15px;color:#dce9ff}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.section-head h2{margin:0;font-size:21px}
+.section-head p{margin:3px 0 0;font-size:12px;color:var(--dim)}
+.count-pill{padding:6px 11px;border-radius:9px;background:rgba(154,123,255,.12);border:1px solid rgba(154,123,255,.22);font-size:11px;color:#d2c7ff}
+.recall{background:linear-gradient(130deg,rgba(255,207,92,.09),rgba(255,92,138,.08));border:1px solid #4a3d22;border-radius:13px;padding:15px;margin-top:8px}
+.rlabel{font-size:9.5px;letter-spacing:1.8px;color:var(--gold);font-weight:800}
+.rname{font-size:16px;font-weight:700;margin:6px 0;color:#fff}
+.rhint{font-size:12px;color:#b2bfd6;margin-bottom:11px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rowbtns{display:flex;gap:8px;flex-wrap:wrap}
+.stage-card{border:1px solid var(--line);border-radius:15px;background:rgba(17,19,29,.8);overflow:hidden;margin-bottom:12px}
+.stage-head{padding:11px 15px;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.025);border-bottom:1px solid var(--line);font-size:12px;font-weight:700}
+.stage-chap{padding:10px 15px 6px;border-bottom:1px solid rgba(177,184,224,.07)}
+.stage-chap:last-child{border-bottom:0}
+.stage-chap-name{font-size:11px;color:#9eb3d6;font-weight:700;text-transform:uppercase;margin-bottom:5px}
+.stage-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(177,184,224,.05);cursor:pointer}
+.stage-row:first-of-type{border-top:0}
+.stage-copy{flex:1;min-width:0}
+.stage-topic{display:block;font-size:12.5px}
+.stage-meta{display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap}
+.final-complete .stage-topic{color:#7f89a3;text-decoration:line-through;text-decoration-color:rgba(255,207,92,.6)}
+.final-checks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.final-checks label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--soft);cursor:pointer}
+.final-checks input,.stage-row input[type=checkbox]{accent-color:var(--violet);width:17px;height:17px;cursor:pointer}
+.final-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.final-stat{border:1px solid var(--line);border-radius:13px;background:var(--card);padding:13px 14px}
+.final-stat span{display:block;font-size:10.5px;color:var(--dim)}
+.final-stat strong{display:block;font-size:21px;margin-top:2px;font-family:ui-monospace,Menlo,monospace}
+.empty{padding:26px 16px;text-align:center;border:1px dashed var(--line-strong);border-radius:14px;color:var(--dim);font-size:13px}
+
+/* LEADERBOARD */
+.sync-banner{padding:11px 14px;border-radius:12px;margin-bottom:14px;font-size:12px;border:1px solid rgba(255,207,92,.28);background:rgba(255,207,92,.07);color:#ffe49e;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sync-banner.live{border-color:rgba(61,220,132,.3);background:rgba(61,220,132,.08);color:#a7f3cb}
+.sync-banner.err{border-color:rgba(255,92,138,.45);background:rgba(255,92,138,.1);color:#ffb8cc}
+.lb-list{display:flex;flex-direction:column;gap:10px}
+.lb-row{display:grid;grid-template-columns:52px minmax(140px,1.1fr) minmax(170px,1.2fr) minmax(170px,1.2fr);gap:14px;align-items:center;padding:14px 16px;border-radius:15px;background:var(--card);border:1px solid var(--line)}
+.lb-row.me{border-color:rgba(56,225,255,.5);background:linear-gradient(125deg,rgba(56,225,255,.08),rgba(154,123,255,.08))}
+.lb-rank{font-size:18px;font-weight:850;text-align:center;font-family:ui-monospace,Menlo,monospace}
+.lb-name{font-weight:750;font-size:14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.you-tag{font-size:9.5px;padding:2px 6px;border-radius:6px;background:rgba(56,225,255,.18);color:var(--cyan);font-weight:800}
+.lb-sub{font-size:11px;color:var(--dim);margin-top:2px}
+.lb-bar-wrap{min-width:0}
+.lb-bar-top{display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px;color:var(--soft)}
+.lb-bar-top b{font-family:ui-monospace,Menlo,monospace;color:#fff}
+.lb-bar{height:8px;border-radius:99px;background:#0a0e1b;border:1px solid var(--line);overflow:hidden}
+.lb-bar i{display:block;height:100%;border-radius:99px;transition:width .4s ease}
+.lb-bar.prog i{background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.lb-bar.xp i{background:linear-gradient(90deg,#c99949,#ffdf8e)}
+
+/* COMMUNITY & CHAT */
+.comm-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.85fr);gap:14px;align-items:start}
+.subhead{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,rgba(255,92,138,.11),rgba(139,92,246,.11));border:1px solid #3d2c4b;border-radius:15px;padding:14px 16px;margin-bottom:14px}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,#ff5c8a,#8b5cf6)}
+.subhead h3{margin:0;font-size:15.5px}
+.subhead p{margin:0;font-size:11.5px;color:var(--dim)}
+.chat-box{background:var(--card);border:1px solid var(--line);border-radius:15px;display:flex;flex-direction:column;height:470px;overflow:hidden;position:sticky;top:82px}
+.chat-head{padding:12px 15px;border-bottom:1px solid var(--line);font-weight:750;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
+.chat-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.cmsg{padding:8px 10px;border-radius:11px;background:#0d1220;border:1px solid rgba(177,184,224,.09);font-size:12.5px}
+.cmsg.mine{background:rgba(56,225,255,.08);border-color:rgba(56,225,255,.22)}
+.cmsg-meta{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);margin-bottom:2px}
+.cmsg-meta b{color:#a8e9ff}
+.chat-form{display:flex;gap:7px;padding:10px;border-top:1px solid var(--line);background:#0d111d}
+.chat-form input{flex:1;background:#14192b;border:1px solid var(--line-strong);border-radius:9px;padding:8px 10px;font-size:12.5px;outline:none}
+.composer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:14px}
+.composer input,.composer textarea,.composer select{width:100%;background:#0b101d;border:1px solid var(--line-strong);border-radius:9px;padding:9px 11px;font-size:13px;margin-bottom:8px;outline:none}
+.post{display:flex;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:11px}
+.votes{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:34px}
+.up{background:#0b101d;border:1px solid var(--line-strong);color:var(--dim);border-radius:7px;width:28px;height:25px;cursor:pointer}
+.up.on{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#04121f;border-color:transparent;font-weight:900}
+.votes span{font-size:11px;font-family:ui-monospace,Menlo,monospace}
+.post-body{flex:1;min-width:0}
+.post-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--dim);margin-bottom:4px}
+.flair{font-size:10px;padding:1.5px 7px;border-radius:6px;font-weight:800}
+.f-session{background:#122826;color:#7ef0dc;border:1px solid #24504a}
+.f-motivation{background:#12281c;color:#7ef0b0;border:1px solid #24503a}
+.f-doubt{background:#2a2413;color:#ffd98a;border:1px solid #5a4a1e}
+.f-meme{background:#2a1220;color:#ffb3d1;border:1px solid #5a2a42}
+.f-resource{background:#12202e;color:#8fd6ff;border:1px solid #1f3a52}
+.f-tips{background:#20162e;color:#c4b5fd;border:1px solid #3d2a5c}
+.post-body h4{margin:0 0 4px;font-size:14px}
+.post-body p{margin:0 0 7px;font-size:13px;color:var(--soft)}
+.link-btn{background:none;border:none;color:#9cc9ff;font-size:11.5px;cursor:pointer;padding:0;font-weight:600}
+.link-btn:hover{text-decoration:underline}
+.comments-wrap{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.comment-item{padding:7px 10px;border-radius:9px;background:#0d1220;margin-bottom:6px;font-size:12.5px}
+.comment-item b{color:#b7dcff;font-size:11.5px}
+.comment-item span{font-size:10.5px;color:var(--dim);margin-left:6px}
+.comment-item div{margin-top:2px;color:var(--soft)}
+.comment-form{display:flex;gap:7px;margin-top:8px}
+.comment-form input{flex:1;background:#0b101d;border:1px solid var(--line-strong);border-radius:8px;padding:7px 10px;font-size:12.5px;outline:none}
+
+/* BADGES & MODALS */
+.badgegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:11px}
+.badge{display:flex;gap:11px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px;opacity:.48}
+.badge.on{opacity:1;border-color:rgba(103,232,249,.45);background:linear-gradient(130deg,rgba(56,225,255,.1),rgba(139,92,246,.12))}
+.bicon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:18px;flex:none;background:#0b101d;border:1px solid var(--line);color:var(--dim)}
+.badge.on .bicon{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#04121f;border-color:transparent}
+.badge b{display:block;font-size:13px}
+.badge p{margin:2px 0 0;font-size:11.5px;color:var(--dim)}
+
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,3,8,.74);backdrop-filter:blur(8px);z-index:120;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.show{display:flex}
+.modal{width:min(420px,100%);padding:22px;border:1px solid var(--line-strong);border-radius:18px;background:#151827}
+.modal h3{margin:0 0 6px;font-size:17px}
+.modal p{margin:0 0 15px;font-size:12px;color:var(--dim)}
+.modal input{width:100%;background:#0c101b;border:1px solid var(--line-strong);border-radius:10px;padding:11px;font-size:13px;outline:none}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+#toastWrap{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:250;display:flex;flex-direction:column;gap:7px;align-items:center;pointer-events:none}
+.toast{background:#14213b;border:1px solid #3c547d;color:#dff4ff;padding:8px 16px;border-radius:99px;font-size:12.5px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:pop .25s ease;transition:.35s}
+.toast.xp{background:linear-gradient(135deg,#123a4a,#221a44);color:#8ff0ff}
+.toast.gold{background:linear-gradient(135deg,#3a2e10,#2a1a3a);border-color:#8a6a20;color:#ffe08a}
+.toast.out{opacity:0;transform:translateY(-10px)}
+@keyframes pop{from{opacity:0;transform:scale(.88) translateY(-6px)}to{opacity:1;transform:none}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:240;overflow:hidden}
+#confetti i{position:absolute;top:-16px;width:8px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(var(--r))}}
+
+.mobile-nav{display:none}
+@media(max-width:840px){
+  .comm-grid{grid-template-columns:1fr}
+  .chat-box{position:static;height:360px}
+  .lb-row{grid-template-columns:42px 1fr;gap:10px}
+  .lb-bar-wrap{grid-column:1 / -1}
+}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .final-summary{grid-template-columns:1fr}
+  .tabs,.xpbadge,.tags .tag.type{display:none}
+  .mobile-nav{
+    position:fixed;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;
+    left:6px;right:6px;bottom:max(8px,env(safe-area-inset-bottom));z-index:90;padding:4px;
+    background:rgba(17,19,30,.96);border:1px solid var(--line-strong);border-radius:15px;backdrop-filter:blur(14px);
+  }
+  .mobile-nav button{
+    background:none;border:none;color:var(--dim);display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:2px;min-height:44px;font-size:9.5px;border-radius:9px;cursor:pointer;padding:2px;
+  }
+  .mobile-nav button span:first-child{font-size:14px}
+  .mobile-nav button.active{background:rgba(154,123,255,.18);color:#ded4ff}
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="entryGate">
+  <div class="gate-card">
+    <div class="gate-logo">⚡</div>
+    <h2>Enter Physics Quest</h2>
+    <p>Enter your name to join the live Class 12 leaderboard and study-session chat.</p>
+    <form class="gate-form" id="entryForm">
+      <input id="entryNameInput" type="text" maxlength="24" placeholder="Your name (e.g. Aarav, Diya…)" autocomplete="name" required>
+      <button class="btn" type="submit">Start Studying →</button>
+    </form>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="logo">⚡</div>
+      <div><h1>Physics Quest</h1><p>Class XII · Full Syllabus &amp; Leaderboard</p></div>
+    </div>
+    <div class="top-actions">
+      <div class="user-pill" title="Click to rename" id="userBadge"><span class="sync-dot" id="syncDot"></span><span id="userNamePill">Guest</span></div>
+      <button class="btn ghost small" id="soundBtn" type="button">🔇</button>
+      <button class="btn ghost small" id="resetBtn" type="button">↺ Reset</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="tabs" aria-label="Main views">
+    <button class="active" data-tab="study">📚 Study Tree</button>
+    <button data-tab="revision">↻ Revision Queue</button>
+    <button data-tab="final">✧ Final Revision</button>
+    <button data-tab="leaderboard">🏆 Leaderboard</button>
+    <button data-tab="community">👾 r/PhysicsGrind</button>
+    <button data-tab="badges">🏅 Achievements</button>
+  </nav>
+
+  <section class="hero" aria-label="Study overview">
+    <div class="card overview">
+      <div class="eyebrow">Your current run</div>
+      <div class="overview-line"><h2>Build your mastery.</h2><div class="big-percent" id="overallPct">0%</div></div>
+      <p class="overview-copy">Study → 1st Revision → Final Pass. Your XP &amp; progress bar sync onto the leaderboard.</p>
+      <div class="track"><div class="fill" id="overallFill"></div></div>
+      <div class="overview-meta"><span><strong id="doneCount">0</strong> / <span id="totalCount">0</span> topics studied</span><span id="remainCount">0 remaining</span></div>
+      <div class="stats">
+        <div class="stat"><span>XP Earned</span><b id="statXP">0</b></div>
+        <div class="stat"><span>1st Revised</span><b id="statRev">0</b></div>
+        <div class="stat"><span>Final Passed</span><b id="statFinal">0</b></div>
+        <div class="stat"><span>Day Streak</span><b id="statStreak">0</b></div>
+      </div>
+    </div>
+    <div class="card rank-card">
+      <div class="rank-top"><div class="rank-label">Your rank</div><div class="rank-emblem">♛</div></div>
+      <div><div class="rank-num" id="lvlNum">01</div><div class="rank-title" id="lvlTitle">Spark</div></div>
+      <div class="rank-xp">
+        <div class="track"><div class="fill" id="xpFill"></div></div>
+        <div class="rank-xp-meta"><span id="xpText">0 / 100 XP</span><span id="xpNeed">100 to next</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tabpanel active" id="tab-study">
+    <div class="toolbar">
+      <input class="search" id="search" placeholder="Search topic, chapter, or type (D = derivation, N = numerical)…">
+      <label class="chip"><input type="checkbox" id="onlyUnstudied"> Hide studied</label>
+      <button class="btn ghost small" id="expandAllBtn" type="button">Expand all</button>
+    </div>
+    <div class="nextup" id="nextUp"></div>
+    <div id="tree"></div>
+  </section>
+
+  <section class="tabpanel" id="tab-revision">
+    <div class="section-head"><div><h2>Stage 02 · Revision Queue</h2><p>Studied topics waiting for their first revision (+15 XP each).</p></div><div class="count-pill" id="queuePill">0 pending</div></div>
+    <div class="panel"><h3>⚡ Rapid Recall</h3><div id="recallBox"></div></div>
+    <div id="revQueue"></div>
+  </section>
+
+  <section class="tabpanel" id="tab-final">
+    <div class="section-head"><div><h2>Stage 03 · Final Revision</h2><p>Topics revised once, ready for your final pass (+20 XP each).</p></div><div class="count-pill" id="finalPill">0 topics</div></div>
+    <div class="final-summary">
+      <div class="final-stat"><span>In Final Revision</span><strong id="finalTotal">0</strong></div>
+      <div class="final-stat"><span>Final Pass Done</span><strong id="finalDone">0</strong></div>
+      <div class="final-stat"><span>Remaining</span><strong id="finalRemain">0</strong></div>
+    </div>
+    <div class="panel" style="padding:14px 16px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px"><span>Final revision progress</span><strong id="finalPct" style="color:var(--gold)">0%</strong></div>
+      <div class="track"><div class="fill" id="finalFill" style="background:linear-gradient(90deg,#bd9250,#f6d992)"></div></div>
+    </div>
+    <div id="finalContainer"></div>
+  </section>
+
+  <section class="tabpanel" id="tab-leaderboard">
+    <div class="section-head"><div><h2>🏆 Live Leaderboard</h2><p>Everyone who entered Physics Quest, ranked by XP &amp; syllabus mastery.</p></div><div class="count-pill" id="lbCount">1 learner</div></div>
+    <div class="sync-banner" id="syncBanner"></div>
+    <div class="lb-list" id="lbList"></div>
+  </section>
+
+  <section class="tabpanel" id="tab-community">
+    <div class="subhead">
+      <div class="avatar">👾</div>
+      <div><h3>r/PhysicsGrind</h3><p>Post study sessions, ask doubts, and chat live with everyone grinding right now</p></div>
+    </div>
+    <div class="comm-grid">
+      <div>
+        <div class="composer">
+          <select id="flairSel">
+            <option value="session">Study Session</option>
+            <option value="doubt">Doubt</option>
+            <option value="tips">Tips</option>
+            <option value="motivation">Motivation</option>
+            <option value="meme">Meme</option>
+            <option value="resource">Resource</option>
+          </select>
+          <input id="postTitle" maxlength="100" placeholder="Post title (e.g. Doing a 45-min Electrostatics sprint!)">
+          <textarea id="postBody" rows="2" placeholder="Share your study session update, doubt, or tip…"></textarea>
+          <button class="btn" id="postBtn" type="button">Post to r/PhysicsGrind</button>
+        </div>
+        <div id="feed"></div>
+      </div>
+      <aside class="chat-box">
+        <div class="chat-head"><span>💬 Study Session Chat</span><span style="font-size:11px;color:var(--dim)" id="chatStatus">Live</span></div>
+        <div class="chat-msgs" id="chatMsgs"></div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" maxlength="240" placeholder="Chat about your study session…" autocomplete="off" required>
+          <button class="btn small" type="submit">Send</button>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="tab-badges">
+    <div class="section-head"><div><h2>Achievements</h2><p id="badgeCount">0 unlocked</p></div></div>
+    <div class="badgegrid" id="badgeGrid"></div>
+  </section>
+</div>
+
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <button class="active" data-tab="study"><span>📚</span><span>Study</span></button>
+  <button data-tab="revision"><span>↻</span><span>Revise</span></button>
+  <button data-tab="final"><span>✧</span><span>Final</span></button>
+  <button data-tab="leaderboard"><span>🏆</span><span>Ranks</span></button>
+  <button data-tab="community"><span>💬</span><span>Chat</span></button>
+  <button data-tab="badges"><span>🏅</span><span>Badges</span></button>
+</nav>
+
+<div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true">
+  <form class="modal" id="editForm">
+    <h3 id="editTitle">Edit name</h3><p>Update the name saved on your device.</p>
+    <input id="editInput" type="text" maxlength="120" required>
+    <div class="modal-actions"><button class="btn ghost" type="button" id="cancelEdit">Cancel</button><button class="btn" type="submit">Save</button></div>
+  </form>
+</div>
+
+<div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3>Reset progress?</h3><p>Clear study/revision progress while keeping your name, or do a full factory reset.</p>
+    <div class="modal-actions">
+      <button class="btn ghost" type="button" id="cancelReset">Cancel</button>
+      <button class="btn" type="button" id="resetProgressOnly">Reset progress</button>
+      <button class="btn danger" type="button" id="resetAllFactory">Factory reset</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastWrap"></div>
+<div id="confetti"></div>
+
+<script>
+/* =====================================================================
+   PASTE YOUR FREE FIREBASE REALTIME DATABASE URL BELOW BEFORE PUSHING TO GITHUB:
+   Example: const FIREBASE_DB_URL = "https://physics-quest-default-rtdb.firebaseio.com";
+   ===================================================================== */
+const FIREBASE_DB_URL = "";
+
+const DB_URL = FIREBASE_DB_URL.replace(/\/+$/, "");
+const IS_LIVE = Boolean(DB_URL);
+
+const t = (name, imp, type, subs) => ({ name, imp, type, subs });
+const s = (name, imp, type) => ({ name, imp, type });
+
+const DATA = [
+  { name: "Unit I — Electrostatics", chapters: [
+    { name: "Ch 1 — Electric Charges and Fields", topics: [
+      t("Charging by friction and nature of charge (glass + silk, plastic + fur)", 7, "T + App"),
+      t("Conservation of charge during rubbing", 7, "T"),
+      t("Basic properties of electric charge", 9, "T + N", [
+        s("Quantisation of charge: q = ±ne", 9, "T + N"),
+        s("Charge is conserved (isolated system)", 8, "T"),
+        s("Additivity of charge (algebraic sum)", 7, "T + N"),
+      ]),
+      t("Quantisation numericals (1 C, −16 µC)", 8, "N"),
+      t("Coulomb's law: formula, vector form & superposition", 10, "T + D + N"),
+      t("Coulomb-force numericals", 9, "N"),
+      t("Electric field: E = F/q & field due to a point charge", 9, "T + D + N"),
+      t("Electric field lines: properties & diagrams", 8, "T + Diag"),
+      t("Electric flux & electric dipole moment p = q·2a", 8, "T + N"),
+      t("Electric field of a dipole — axial & equatorial derivations", 9, "D + N"),
+      t("Gauss's theorem — proof & features", 10, "D"),
+      t("Gauss applications: line charge & infinite plane sheet", 9, "D"),
+      t("Field due to uniformly charged spherical shell (out/on/in)", 9, "D + N"),
+      t("Electric-flux numericals (sphere, cube, square, dipole)", 8, "N + Diag"),
+    ]},
+    { name: "Ch 2 — Electrostatic Potential and Capacitance", topics: [
+      t("Electrostatic potential & PE: V = W/q₀", 9, "T + D"),
+      t("Relation between electric field & potential (E = −dV/dr)", 9, "T + D"),
+      t("Potential due to a point charge & system of charges", 9, "D + N"),
+      t("Equipotential surfaces", 8, "T + Diag"),
+      t("Parallel-plate capacitor: C = Kε₀A/d & dielectric effect", 9, "D + N"),
+      t("Energy stored in a capacitor: U = ½CV²", 8, "D + N"),
+      t("Capacitors in series and parallel", 9, "T + N"),
+    ]},
+  ]},
+  { name: "Unit II — Current Electricity", chapters: [
+    { name: "Ch 3 — Current Electricity", topics: [
+      t("Electric current, drift velocity & I = nAev_d", 9, "D + N"),
+      t("Ohm's law, resistance & resistivity (temperature dependence)", 9, "D + N"),
+      t("Kirchhoff's laws (KCL & KVL)", 10, "T + N + D"),
+      t("Resistors in series/parallel & electrical power", 9, "T + N"),
+      t("EMF, terminal voltage & internal resistance: V = ε − Ir", 9, "T + N"),
+      t("Wheatstone bridge & Metre bridge", 8, "T + N + Diag"),
+      t("Potentiometer: comparing EMFs & internal resistance", 7, "D + App"),
+    ]},
+  ]},
+  { name: "Unit III — Magnetic Effects and Magnetism", chapters: [
+    { name: "Ch 4 — Moving Charges and Magnetism", topics: [
+      t("Lorentz force & circular/helical motion in B", 9, "D + N"),
+      t("Biot–Savart law: straight wire & circular loop", 10, "D + N"),
+      t("Ampere's circuital law: solenoid & toroid", 10, "D + N"),
+      t("Force between two parallel current-carrying wires", 8, "D + N"),
+      t("Galvanometer to ammeter (shunt) & voltmeter", 8, "D + N"),
+    ]},
+    { name: "Ch 5 — Magnetism and Matter", topics: [
+      t("Magnetisation, susceptibility, dia/para/ferro & Curie's law", 6, "T"),
+      t("Earth's magnetic field: declination, dip & components", 6, "T + N"),
+    ]},
+  ]},
+  { name: "Unit IV — EM Induction and Alternating Current", chapters: [
+    { name: "Ch 6 — Electromagnetic Induction", topics: [
+      t("Magnetic flux & Faraday's laws of EMI", 10, "D + N"),
+      t("Lenz's law & conservation of energy", 9, "T + N"),
+      t("EMF of a rotating coil: ε = NBAω sin ωt", 9, "D"),
+      t("Self & mutual inductance + inductor energy U = ½LI²", 8, "D + N"),
+    ]},
+    { name: "Ch 7 — Alternating Current", topics: [
+      t("RMS values, average AC power & power factor", 9, "T + N"),
+      t("Reactance & series RLC impedance / phase angle", 9, "D + N"),
+      t("Series RLC resonance & quality factor Q", 9, "T + N"),
+      t("Transformer & wattless current", 8, "T + N + App"),
+    ]},
+  ]},
+  { name: "Unit V — Electromagnetic Waves", chapters: [
+    { name: "Ch 8 — Electromagnetic Waves", topics: [
+      t("Displacement current & modified Ampere–Maxwell law", 7, "T + D"),
+      t("Properties of EM waves & EM spectrum", 8, "T + N + App"),
+    ]},
+  ]},
+  { name: "Unit VI — Optics", chapters: [
+    { name: "Ch 9 — Ray Optics and Optical Instruments", topics: [
+      t("Mirror formula, sign convention, refraction & TIR", 9, "T + D + N"),
+      t("Thin lens formula, lens maker's equation & lens power", 9, "D + N"),
+      t("Microscopes (simple/compound) & telescopes", 7, "T + D + N"),
+    ]},
+    { name: "Ch 10 — Wave Optics", topics: [
+      t("Huygens' principle", 8, "T + D"),
+      t("YDSE: fringe width β = λD/d & intensity", 10, "D + N + Diag"),
+      t("Single-slit diffraction & YDSE comparison", 8, "D + N"),
+      t("Polarisation: Malus's law & Brewster's law", 8, "T + N"),
+    ]},
+  ]},
+  { name: "Unit VII — Dual Nature of Radiation and Matter", chapters: [
+    { name: "Ch 11 — Dual Nature", topics: [
+      t("Photoelectric effect observations, work function & stopping potential", 10, "T + D + N"),
+      t("Einstein photoelectric equation: K_max = hν − φ₀", 10, "D + N"),
+      t("de Broglie hypothesis & Davisson–Germer experiment", 9, "D + N"),
+    ]},
+  ]},
+  { name: "Unit VIII — Atoms and Nuclei", chapters: [
+    { name: "Ch 12 — Atoms", topics: [
+      t("Rutherford model & Bohr's postulates", 9, "T + D"),
+      t("Bohr radius, energy levels & hydrogen spectral series", 9, "D + N"),
+    ]},
+    { name: "Ch 13 — Nuclei", topics: [
+      t("Nuclear size, mass defect & binding energy curve", 8, "D + N"),
+      t("Radioactive decay (α, β, γ), decay law & half-life", 9, "D + N"),
+    ]},
+  ]},
+  { name: "Unit IX — Semiconductor Devices", chapters: [
+    { name: "Ch 14 — Semiconductor Electronics", topics: [
+      t("Energy bands, intrinsic & doped semiconductors", 8, "T + N"),
+      t("p–n junction, forward/reverse bias, rectifiers & Zener diode", 9, "T + Diag + App"),
+      t("BJT transistor, logic gates & optoelectronic devices", 8, "D + N + Diag"),
+    ]},
+  ]},
+  { name: "Final Boss — Exam Strategy", chapters: [
+    { name: "Ch 15 — Revision & PYQs", topics: [
+      t("Must-know 5-mark derivations (10-item list)", 10, "D"),
+      t("Formula quick-reference tables & common mistakes", 9, "Revision"),
+      t("Previous-year papers 2021–2025", 10, "Practice"),
+    ]},
+  ]},
+];
+
+const LEAVES = [], PARENTS = [], PARENT_BY_ID = {}, CHAPTERS = [], LEAF_BY_ID = {};
+DATA.forEach((unit, ui) => {
+  unit.chapters.forEach((ch, ci) => {
+    const cid = `u${ui}c${ci}`;
+    const chap = { id: cid, ui, ci, name: ch.name, unitName: unit.name, leafIds: [] };
+    CHAPTERS.push(chap);
+    ch.topics.forEach((tp, ti) => {
+      const tid = `${cid}t${ti}`;
+      if (tp.subs && tp.subs.length) {
+        const leafIds = [];
+        tp.subs.forEach((sp, si) => {
+          const lid = `${tid}s${si}`;
+          const leaf = { id: lid, name: sp.name, imp: sp.imp, type: sp.type, ui, ci, cid, parentId: tid, parentName: tp.name };
+          LEAVES.push(leaf); LEAF_BY_ID[lid] = leaf; leafIds.push(lid); chap.leafIds.push(lid);
+        });
+        const p = { id: tid, name: tp.name, imp: tp.imp, type: tp.type, ui, ci, cid, leafIds };
+        PARENTS.push(p); PARENT_BY_ID[tid] = p;
+      } else {
+        const leaf = { id: tid, name: tp.name, imp: tp.imp, type: tp.type, ui, ci, cid, parentId: null };
+        LEAVES.push(leaf); LEAF_BY_ID[tid] = leaf; chap.leafIds.push(tid);
+      }
+    });
+  });
+});
+
+const KEY = "physics-quest-multi-v2";
+const SEED_POSTS = {
+  seed0: { flairKey:"session", author:"fluxcapacitor", ts:Date.now()-14400000, baseUp:14,
+    title:"45-min Electrostatics sprint — finished Gauss's law derivations!",
+    body:"Three surfaces, three derivations, zero distractions. Drop your current chapter below!",
+    comments:{ c1:{ author:"gaussgoblin", text:"Nice! I'm doing dipole axial/equatorial right now.", ts:Date.now()-12000000 } } },
+  seed1: { flairKey:"doubt", author:"dipole_demon", ts:Date.now()-28800000, baseUp:9,
+    title:"YDSE vs single-slit diffraction — quick sanity check",
+    body:"Always remember: YDSE fringes are equal width; single-slit central max is 2× wider.", comments:{} }
+};
+const SEED_CHAT = {
+  m1: { author:"fluxcapacitor", text:"Starting Ch 1 Gauss Law session for 40 mins ⚡", ts:Date.now()-1800000 },
+  m2: { author:"wavynature", text:"Good luck! I'm revising Wave Optics formulas.", ts:Date.now()-900000 }
+};
+
+let state = {
+  user: null, done:{}, revised:{}, final:{},
+  chapterNames:{}, topicNames:{},
+  upvotes:{}, posts:null, chat:null,
+  ach:[], streak:{days:0,last:null}, sound:false
+};
+
+let remoteUsers = {}, remotePosts = null, remoteChat = null, syncError = "";
+const openComments = new Set(["seed0"]), openChapters = new Set(["u0c0"]), openParents = new Set();
+let recallId = null, lastLevel = 1, actx = null, editing = null, syncTimer = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chName = ch => state.chapterNames[ch.id] || ch.name;
+const itemName = item => state.topicNames[item.id] || item.name;
+const isDeriv = type => String(type).split("+").map(x=>x.trim()).includes("D");
+const fmtTime = ts => {
+  const sec = Math.max(1, Math.floor((Date.now() - (ts||Date.now()))/1000));
+  if(sec < 60) return "just now";
+  if(sec < 3600) return Math.floor(sec/60)+"m ago";
+  if(sec < 86400) return Math.floor(sec/3600)+"h ago";
+  return Math.floor(sec/86400)+"d ago";
+};
+
+function load(){
+  try{ const raw = localStorage.getItem(KEY); if(raw) state = Object.assign(state, JSON.parse(raw)); }catch(e){}
+  state.done = state.done || {}; state.revised = state.revised || {}; state.final = state.final || {};
+  state.chapterNames = state.chapterNames || {}; state.topicNames = state.topicNames || {};
+  state.upvotes = state.upvotes || {}; state.ach = Array.isArray(state.ach)?state.ach:[];
+  state.streak = state.streak || {days:0,last:null};
+  if(!Array.isArray(state.posts)) state.posts = Object.entries(SEED_POSTS).map(([id,v])=>({...v,id}));
+  if(!Array.isArray(state.chat)) state.chat = Object.entries(SEED_CHAT).map(([id,v])=>({...v,id}));
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+const TITLES = ["Spark","Charge Carrier","Field Line","Coulomb Cadet","Flux Runner","Gauss Apprentice",
+  "Dipole Duelist","Circuit Tinkerer","Current Rider","Lorentzian","Ampere Adept","Induction Initiate",
+  "Photon Pilot","Quantum Quasar","Nucleus Navigator","Semiconductor Sage","Physics Deity"];
+const xpForLevel = L => 50 * L * (L - 1);
+
+function computeStats(){
+  let xp = 0, done = 0, rev = 0, fin = 0, deriv = 0;
+  const uDone = DATA.map(()=>0), uTot = DATA.map(()=>0);
+  LEAVES.forEach(l=>{
+    uTot[l.ui]++;
+    if(state.done[l.id]){
+      xp += l.imp*10; done++; uDone[l.ui]++;
+      if(isDeriv(l.type)) deriv++;
+      if(state.revised[l.id]){ xp += 15; rev++; if(state.final[l.id]){ xp += 20; fin++; } }
+    }
+  });
+  PARENTS.forEach(p=>{ if(p.leafIds.every(id=>state.done[id])) xp += 40; });
+  let level = 1; while(xp >= xpForLevel(level+1)) level++;
+  const cur = xpForLevel(level), nxt = xpForLevel(level+1);
+  return {
+    xp, done, rev, fin, deriv, total:LEAVES.length, uDone, uTot, level,
+    title: TITLES[Math.min(level-1, TITLES.length-1)],
+    into: xp-cur, need: nxt-cur, barPct: ((xp-cur)/(nxt-cur))*100,
+    pct: LEAVES.length ? (done/LEAVES.length)*100 : 0
+  };
+}
+
+const ACHS = [
+  {id:"first", icon:"✦", name:"First Spark", desc:"Study your first topic", test:st=>st.done>=1},
+  {id:"deriv10", icon:"∫", name:"Derivation Rookie", desc:"Complete 10 derivations", test:st=>st.deriv>=10},
+  {id:"u1", icon:"⚡", name:"Electrostatics Cleared", desc:"Finish Unit I", test:st=>st.uDone[0]===st.uTot[0]},
+  {id:"rev10", icon:"↻", name:"Reinforced", desc:"1st revise 10 topics", test:st=>st.rev>=10},
+  {id:"fin10", icon:"✧", name:"Final Boss Ready", desc:"Final pass 10 topics", test:st=>st.fin>=10},
+  {id:"lvl5", icon:"★", name:"Rising Star", desc:"Reach Level 5", test:st=>st.level>=5},
+  {id:"all", icon:"🏆", name:"Physics Deity", desc:"100% syllabus studied", test:st=>st.done===st.total},
+  {id:"master", icon:"♛", name:"Total Mastery", desc:"100% Final Pass done", test:st=>st.fin===st.total},
+];
+
+/* ================= FIREBASE REST SYNC ================= */
+async function pushMyProfile(){
+  if(!IS_LIVE || !state.user) return;
+  const st = computeStats();
+  const payload = {
+    uid: state.user.uid, name: state.user.name,
+    xp: st.xp, level: st.level, title: st.title,
+    into: st.into, need: st.need, barPct: Math.round(st.barPct),
+    done: st.done, total: st.total, pct: Math.round(st.pct),
+    rev: st.rev, fin: st.fin, lastSeen: Date.now()
+  };
+  try{
+    const r = await fetch(`${DB_URL}/users/${state.user.uid}.json`, {
+      method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)
+    });
+    if(!r.ok) syncError = `Database write blocked (HTTP ${r.status}). Set Firebase Rules to allow read/write.`;
+    else syncError = "";
+  }catch(e){ syncError = "Network error reaching Firebase."; }
+}
+function queueSync(){
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(()=>{ pushMyProfile().then(pullLive); }, 350);
+}
+async function pullLive(){
+  if(!IS_LIVE) return;
+  try{
+    const [uRes, pRes, cRes] = await Promise.all([
+      fetch(`${DB_URL}/users.json`),
+      fetch(`${DB_URL}/posts.json`),
+      fetch(`${DB_URL}/chat.json`)
+    ]);
+    if(!uRes.ok){
+      syncError = `Database read blocked (HTTP ${uRes.status}). Check Firebase Realtime Database Rules.`;
+    } else {
+      syncError = "";
+      remoteUsers = (await uRes.json()) || {};
+
+      let rawP = await pRes.json();
+      if(rawP === null){
+        await fetch(`${DB_URL}/posts.json`, { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(SEED_POSTS) });
+        rawP = SEED_POSTS;
+      }
+      remotePosts = Object.entries(rawP).map(([id,v])=>({...v, id})).sort((a,b)=>(b.ts||0)-(a.ts||0));
+
+      let rawC = await cRes.json();
+      if(rawC === null){
+        await fetch(`${DB_URL}/chat.json`, { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(SEED_CHAT) });
+        rawC = SEED_CHAT;
+      }
+      remoteChat = Object.entries(rawC).map(([id,v])=>({...v, id})).sort((a,b)=>(a.ts||0)-(b.ts||0)).slice(-60);
+    }
+  }catch(e){ syncError = "Could not connect to Firebase."; }
+  updateSyncDot();
+  renderLeaderboard();
+  renderFeed();
+  renderChat();
+}
+
+function updateSyncDot(){
+  const dot = $("syncDot");
+  dot.classList.toggle("live", IS_LIVE && !syncError);
+  dot.classList.toggle("err", IS_LIVE && !!syncError);
+}
+
+/* ================= ENTRY GATE ================= */
+function checkGate(){
+  if(state.user && state.user.name){
+    $("entryGate").classList.add("hide");
+    $("userNamePill").textContent = state.user.name;
+    updateSyncDot();
+  } else {
+    $("entryGate").classList.remove("hide");
+    setTimeout(()=>$("entryNameInput").focus(), 40);
+  }
+}
+$("entryForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const name = $("entryNameInput").value.trim();
+  if(!name) return;
+  const uid = (state.user && state.user.uid) || ("u_"+Math.random().toString(36).slice(2,9)+Date.now().toString(36));
+  state.user = { uid, name };
+  save();
+  checkGate();
+  await pushMyProfile();
+  await pullLive();
+  renderLeaderboard();
+  toast(`Welcome, ${name}!`, "xp");
+});
+$("userBadge").addEventListener("click", ()=>{
+  editing = { type:"username" };
+  $("editTitle").textContent = "Change display name";
+  $("editInput").value = state.user ? state.user.name : "";
+  $("editModal").classList.add("show");
+  setTimeout(()=>$("editInput").focus(), 20);
+});
+
+/* ================= HELPERS ================= */
+function toast(msg, kind=""){
+  const el = document.createElement("div"); el.className="toast "+kind; el.textContent=msg;
+  $("toastWrap").appendChild(el);
+  setTimeout(()=>{ el.classList.add("out"); setTimeout(()=>el.remove(),380); }, 1750);
+}
+function confetti(){
+  const cols=["#38e1ff","#9a7bff","#ffcf5c","#3ddc84","#ff5c8a"];
+  for(let i=0;i<36;i++){
+    const d=document.createElement("i"); d.style.left=Math.random()*100+"%"; d.style.background=cols[i%cols.length];
+    d.style.animationDelay=(Math.random()*.3).toFixed(2)+"s"; d.style.animationDuration=(1.2+Math.random()*1.1).toFixed(2)+"s";
+    d.style.setProperty("--r",Math.floor(Math.random()*720)+"deg"); $("confetti").appendChild(d);
+    setTimeout(()=>d.remove(),2600);
+  }
+}
+function blip(freq=660){
+  if(!state.sound) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type="triangle"; o.frequency.value=freq; g.gain.value=0.04;
+    o.connect(g); g.connect(actx.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime+0.15); o.stop(actx.currentTime+0.16);
+  }catch(e){}
+}
+function markActivity(){
+  const today = new Date().toISOString().slice(0,10);
+  if(state.streak.last === today) return;
+  const yest = new Date(Date.now()-864e5).toISOString().slice(0,10);
+  state.streak.days = (state.streak.last===yest) ? state.streak.days+1 : 1;
+  state.streak.last = today;
+}
+
+/* ================= TREE ================= */
+function tagsHTML(item){
+  return `<span class="tags"><span class="tag imp i${item.imp}">${item.imp}/10</span><span class="tag type">${esc(item.type)}</span></span>`;
+}
+function leafHTML(l){
+  return `<div class="leafrow" data-leafrow="${l.id}" id="row-${l.id}">
+    <input type="checkbox" class="box" data-leafbox="${l.id}" style="appearance:none;-webkit-appearance:none" aria-label="Mark studied">
+    <span class="lname">${esc(itemName(l))}</span>${tagsHTML(l)}
+    <span class="xpbadge">+${l.imp*10}xp</span>
+    <button type="button" class="icon-btn" data-edit-topic="${l.id}" title="Edit topic">✎</button>
+  </div>`;
+}
+function buildTree(){
+  let html="";
+  DATA.forEach((unit,ui)=>{
+    html+=`<section class="unit" id="unit-${ui}"><div class="unit-head"><h3>${esc(unit.name)}</h3>
+      <div class="unit-prog"><span id="ucnt-${ui}">0/0</span><div class="minibar"><i id="ubar-${ui}"></i></div></div></div><div class="chapters">`;
+    unit.chapters.forEach((ch,ci)=>{
+      const cid=`u${ui}c${ci}`;
+      html+=`<details class="chap" id="chap-${cid}" data-cid="${cid}" ${openChapters.has(cid)?"open":""}><summary>
+        <div class="chap-info"><div class="chap-title-row"><span class="chap-name">${esc(chName({id:cid,name:ch.name}))}</span>
+        <span class="chap-status" id="cstatus-${cid}">Not started</span></div>
+        <div class="chap-sub"><div class="minibar"><i id="cbar-${cid}"></i></div><span class="chap-cnt" id="ccnt-${cid}">0/0</span></div></div>
+        <button type="button" class="icon-btn" data-edit-chap="${cid}" title="Edit chapter">✎</button><span class="chap-chev">⌄</span></summary><div class="chap-body">`;
+      ch.topics.forEach((tp,ti)=>{
+        const tid=`${cid}t${ti}`;
+        if(tp.subs && tp.subs.length){
+          const pOpen=openParents.has(tid);
+          html+=`<div class="topic-group" id="topic-${tid}"><div class="topic-head" data-phand="${tid}">
+            <button type="button" class="box" data-pbox="${tid}"></button>
+            <button type="button" class="chev ${pOpen?"open":""}" data-chev="${tid}">▸</button>
+            <span class="tname">${esc(itemName({id:tid,name:tp.name}))}</span><span class="cnt" id="cnt-${tid}">0/${tp.subs.length}</span>
+            ${tagsHTML(tp)}<button type="button" class="icon-btn" data-edit-topic="${tid}">✎</button></div>
+            <div class="subs" id="subs-${tid}" ${pOpen?"":"hidden"}>${tp.subs.map((sp,si)=>leafHTML(LEAF_BY_ID[`${tid}s${si}`])).join("")}</div></div>`;
+        } else html+=leafHTML(LEAF_BY_ID[tid]);
+      });
+      html+=`</div></details>`;
+    });
+    html+=`</div></section>`;
+  });
+  $("tree").innerHTML=html; applyFilter();
+}
+
+function updateVisuals(stats){
+  $("overallPct").textContent = Math.round(stats.pct)+"%";
+  $("overallFill").style.width = stats.pct+"%";
+  $("doneCount").textContent = stats.done; $("totalCount").textContent = stats.total;
+  $("remainCount").textContent = (stats.total-stats.done)+" remaining";
+  $("statXP").textContent = stats.xp.toLocaleString();
+  $("statRev").textContent = stats.rev; $("statFinal").textContent = stats.fin;
+  $("statStreak").textContent = state.streak.days||0;
+  $("lvlNum").textContent = String(stats.level).padStart(2,"0");
+  $("lvlTitle").textContent = stats.title;
+  $("xpFill").style.width = stats.barPct+"%";
+  $("xpText").textContent = `${stats.into} / ${stats.need} XP`;
+  $("xpNeed").textContent = `${stats.need-stats.into} to next`;
+  if(stats.level > lastLevel){ confetti(); toast(`⬆ LEVEL ${stats.level} — ${stats.title}`,"gold"); blip(880); }
+  lastLevel = stats.level;
+
+  document.querySelectorAll("[data-leafbox]").forEach(b=>{ const on=!!state.done[b.dataset.leafbox]; b.checked=on; b.classList.toggle("on",on); });
+  document.querySelectorAll("[data-leafrow]").forEach(r=>r.classList.toggle("done",!!state.done[r.dataset.leafrow]));
+  PARENTS.forEach(p=>{
+    const n=p.leafIds.filter(id=>state.done[id]).length, box=document.querySelector(`[data-pbox="${p.id}"]`);
+    if(box){ box.classList.toggle("on",n===p.leafIds.length); box.classList.toggle("part",n>0&&n<p.leafIds.length); }
+    if($(`cnt-${p.id}`)) $(`cnt-${p.id}`).textContent=`${n}/${p.leafIds.length}`;
+  });
+  DATA.forEach((u,ui)=>{
+    const tot=stats.uTot[ui], d=stats.uDone[ui];
+    if($(`ucnt-${ui}`)) $(`ucnt-${ui}`).textContent=`${d}/${tot}`;
+    if($(`ubar-${ui}`)) $(`ubar-${ui}`).style.width=(tot?(d/tot)*100:0)+"%";
+  });
+  CHAPTERS.forEach(ch=>{
+    const tot=ch.leafIds.length, d=ch.leafIds.filter(id=>state.done[id]).length, st=$(`cstatus-${ch.id}`);
+    if($(`ccnt-${ch.id}`)) $(`ccnt-${ch.id}`).textContent=`${d}/${tot}`;
+    if($(`cbar-${ch.id}`)) $(`cbar-${ch.id}`).style.width=(tot?(d/tot)*100:0)+"%";
+    if(st){ st.textContent=d===tot?"Completed":d===0?"Not started":"In progress"; st.classList.toggle("done",d===tot); }
+  });
+}
+
+function renderNextUp(){
+  const nxt = LEAVES.filter(l=>!state.done[l.id]).sort((a,b)=>b.imp-a.imp)[0];
+  $("nextUp").innerHTML = nxt
+    ? `<span class="nu-label">NEXT UP</span><b>${esc(itemName(nxt))}</b>${tagsHTML(nxt)}<button class="btn small" type="button" data-jump="${nxt.id}">Jump →</button>`
+    : `<span class="nu-label">ALL STUDIED</span><b>100% syllabus studied! Finish your Stage 2 &amp; 3 revisions 🏆</b>`;
+}
+
+function groupedLeaves(pred){
+  return DATA.map((u,ui)=>({ name:u.name, chapters:CHAPTERS.filter(c=>c.ui===ui).map(ch=>({ name:chName(ch), items:ch.leafIds.map(id=>LEAF_BY_ID[id]).filter(pred) })).filter(c=>c.items.length) })).filter(u=>u.chapters.length);
+}
+function pickRecall(){
+  const done=LEAVES.filter(l=>state.done[l.id]); if(!done.length){ recallId=null; return; }
+  const fresh=done.filter(l=>!state.revised[l.id]), pool=fresh.length?fresh:done;
+  recallId=pool[Math.floor(Math.random()*pool.length)].id;
+}
+function renderRevisionQueue(){
+  const pending=LEAVES.filter(l=>state.done[l.id]&&!state.revised[l.id]);
+  $("queuePill").textContent=`${pending.length} pending`;
+  if(!recallId||!state.done[recallId]) pickRecall();
+  $("recallBox").innerHTML = !recallId
+    ? `<div class="empty">Study a topic first — Rapid Recall cards will appear here.</div>`
+    : (()=>{ const l=LEAF_BY_ID[recallId], isRev=!!state.revised[l.id]; return `<div class="recall">
+        <div class="rlabel">RAPID RECALL</div><div class="rname">${esc(itemName(l))}</div>
+        <div class="rhint">${tagsHTML(l)}<span>Explain setup → formula → why it works.</span></div>
+        <div class="rowbtns"><button class="btn small" id="recallDone" type="button">${isRev?"✓ Revised":"I explained it ✓ (+15 XP)"}</button>
+        <button class="btn ghost small" id="recallNext" type="button">Another →</button></div></div>`; })();
+  const groups=groupedLeaves(l=>state.done[l.id]&&!state.revised[l.id]);
+  $("revQueue").innerHTML = !groups.length ? `<div class="empty">Revision Queue clear!</div>` : groups.map(u=>`
+    <div class="stage-card"><div class="stage-head"><span>${esc(u.name)}</span><span>${u.chapters.reduce((a,c)=>a+c.items.length,0)} pending</span></div>
+    ${u.chapters.map(c=>`<div class="stage-chap"><div class="stage-chap-name">${esc(c.name)}</div>
+      ${c.items.map(l=>`<label class="stage-row"><input type="checkbox" data-rev="${l.id}"><span class="stage-copy">
+      <span class="stage-topic">${esc(itemName(l))}</span><span class="stage-meta">${tagsHTML(l)}<span class="xpbadge">+15xp</span></span></span>
+      <span style="font-size:11px;color:#b9a8ff">Revise →</span></label>`).join("")}</div>`).join("")}</div>`).join("");
+}
+function renderFinalRevision(){
+  const items=LEAVES.filter(l=>state.done[l.id]&&state.revised[l.id]), done=items.filter(l=>state.final[l.id]).length;
+  const pct=items.length?Math.round((done/items.length)*100):0;
+  $("finalPill").textContent=`${items.length} topics`; $("finalTotal").textContent=items.length;
+  $("finalDone").textContent=done; $("finalRemain").textContent=items.length-done;
+  $("finalPct").textContent=pct+"%"; $("finalFill").style.width=pct+"%";
+  const groups=groupedLeaves(l=>state.done[l.id]&&state.revised[l.id]);
+  $("finalContainer").innerHTML = !groups.length ? `<div class="empty">Complete a 1st revision in Stage 2 to unlock items here.</div>` : groups.map(u=>`
+    <div class="stage-card"><div class="stage-head"><span>${esc(u.name)}</span><span>${u.chapters.reduce((a,c)=>a+c.items.length,0)} topics</span></div>
+    ${u.chapters.map(c=>`<div class="stage-chap"><div class="stage-chap-name">${esc(c.name)}</div>
+      ${c.items.map(l=>{ const fOn=!!state.final[l.id]; return `<div class="stage-row ${fOn?"final-complete":""}"><span class="stage-copy">
+        <span class="stage-topic">${esc(itemName(l))}</span><span class="stage-meta">${tagsHTML(l)}<span class="xpbadge">+20xp</span></span></span>
+        <span class="final-checks"><label><input type="checkbox" data-unrev="${l.id}" checked> Revised</label>
+        <label><input type="checkbox" data-final="${l.id}" ${fOn?"checked":""}> Final pass</label></span></div>`; }).join("")}</div>`).join("")}</div>`).join("");
+}
+
+function renderLeaderboard(){
+  const myStats = computeStats();
+  const me = state.user ? {
+    uid: state.user.uid, name: state.user.name,
+    xp: myStats.xp, level: myStats.level, title: myStats.title,
+    into: myStats.into, need: myStats.need, barPct: Math.round(myStats.barPct),
+    done: myStats.done, total: myStats.total, pct: Math.round(myStats.pct),
+    lastSeen: Date.now()
+  } : null;
+
+  let list = [];
+  if(IS_LIVE){
+    const map = Object.assign({}, remoteUsers);
+    if(me) map[me.uid] = me;
+    list = Object.values(map);
+    if(syncError){
+      $("syncBanner").className = "sync-banner err";
+      $("syncBanner").innerHTML = `<span>🔴 ${esc(syncError)}</span><button class="btn ghost small" onclick="pullLive()">↻ Retry</button>`;
+    } else {
+      $("syncBanner").className = "sync-banner live";
+      $("syncBanner").innerHTML = `<span>🟢 <b>Live Multi-User Sync Active</b> — Everyone opening this link appears here automatically.</span><button class="btn ghost small" onclick="pullLive()">↻ Refresh</button>`;
+    }
+  } else {
+    list = [
+      me,
+      { uid:"demo1", name:"Aarav (Demo)", xp:640, level:4, title:"Coulomb Cadet", into:40, need:200, barPct:20, done:7, total:myStats.total, pct:Math.round((7/myStats.total)*100), lastSeen:Date.now()-180000 },
+      { uid:"demo2", name:"Diya (Demo)", xp:310, level:3, title:"Field Line", into:10, need:150, barPct:7, done:3, total:myStats.total, pct:Math.round((3/myStats.total)*100), lastSeen:Date.now()-600000 },
+    ].filter(Boolean);
+    $("syncBanner").className = "sync-banner";
+    $("syncBanner").innerHTML = `<span>🟡 <b>Local Preview Mode</b> — Paste your free Firebase Realtime Database URL into <code>FIREBASE_DB_URL</code> in <code>index.html</code> so all GitHub Pages visitors sync live.</span>`;
+  }
+
+  list.sort((a,b)=>(b.xp||0)-(a.xp||0) || (b.pct||0)-(a.pct||0));
+  $("lbCount").textContent = `${list.length} learner${list.length===1?"":"s"}`;
+
+  $("lbList").innerHTML = list.map((u,idx)=>{
+    const isMe = state.user && u.uid === state.user.uid;
+    const medal = idx===0?"🥇":idx===1?"🥈":idx===2?"🥉":`#${idx+1}`;
+    const xpBarPct = Math.max(4, Math.min(100, u.barPct ?? 0));
+    const progPct = Math.max(0, Math.min(100, u.pct ?? 0));
+    return `<div class="lb-row ${isMe?"me":""}">
+      <div class="lb-rank">${medal}</div>
+      <div>
+        <div class="lb-name">${esc(u.name)} ${isMe?'<span class="you-tag">YOU</span>':''}</div>
+        <div class="lb-sub">LV ${u.level||1} · ${esc(u.title||"Spark")} · ${fmtTime(u.lastSeen)}</div>
+      </div>
+      <div class="lb-bar-wrap">
+        <div class="lb-bar-top"><span>Syllabus Progress</span><b>${progPct}% (${u.done||0}/${u.total||LEAVES.length})</b></div>
+        <div class="lb-bar prog"><i style="width:${progPct}%"></i></div>
+      </div>
+      <div class="lb-bar-wrap">
+        <div class="lb-bar-top"><span>Level ${u.level||1} XP</span><b>${(u.xp||0).toLocaleString()} XP</b></div>
+        <div class="lb-bar xp"><i style="width:${xpBarPct}%"></i></div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+const FLAIRS = {session:"Study Session",doubt:"Doubt",tips:"Tips",motivation:"Motivation",meme:"Meme",resource:"Resource"};
+function getPosts(){ return IS_LIVE && Array.isArray(remotePosts) ? remotePosts : state.posts; }
+function getChat(){ return IS_LIVE && Array.isArray(remoteChat) ? remoteChat : state.chat; }
+
+function renderFeed(){
+  const posts = getPosts();
+  $("feed").innerHTML = !posts.length ? `<div class="empty">No posts yet — start the first study session thread!</div>` : posts.map(p=>{
+    const uid = state.user ? state.user.uid : "anon";
+    const upvoters = p.upvoters || {};
+    const voted = IS_LIVE ? !!upvoters[uid] : !!state.upvotes[p.id];
+    const upCount = (p.baseUp||0) + Object.keys(upvoters).length + (!IS_LIVE && voted ? 1 : 0);
+    const commentsArr = p.comments ? Object.values(p.comments).sort((a,b)=>(a.ts||0)-(b.ts||0)) : [];
+    const isOpen = openComments.has(p.id);
+    return `<article class="post">
+      <div class="votes"><button class="up ${voted?"on":""}" data-up="${p.id}" type="button">▲</button><span>${upCount}</span></div>
+      <div class="post-body">
+        <div class="post-meta"><span class="flair f-${p.flairKey||"session"}">${FLAIRS[p.flairKey]||"Post"}</span><span>u/${esc(p.author||"student")}</span> · ${fmtTime(p.ts)}</div>
+        <h4>${esc(p.title)}</h4><p>${esc(p.body)}</p>
+        <button class="link-btn" data-toggle-comments="${p.id}" type="button">💬 ${commentsArr.length} comment${commentsArr.length===1?"":"s"} ${isOpen?"▴":"▾"}</button>
+        <div class="comments-wrap ${isOpen?"":"hide"}" id="comments-${p.id}">
+          ${commentsArr.map(c=>`<div class="comment-item"><b>u/${esc(c.author)}</b><span>${fmtTime(c.ts)}</span><div>${esc(c.text)}</div></div>`).join("")}
+          <form class="comment-form" data-comment-form="${p.id}">
+            <input type="text" maxlength="240" placeholder="Comment as ${esc(state.user?state.user.name:"you")}…" required>
+            <button class="btn small" type="submit">Reply</button>
+          </form>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function renderChat(){
+  const msgs = getChat(), box = $("chatMsgs");
+  const atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 45;
+  box.innerHTML = msgs.map(m=>{
+    const mine = state.user && m.author === state.user.name;
+    return `<div class="cmsg ${mine?"mine":""}"><div class="cmsg-meta"><b>u/${esc(m.author)}</b><span>${fmtTime(m.ts)}</span></div><div>${esc(m.text)}</div></div>`;
+  }).join("");
+  if(atBottom || msgs.length < 10) box.scrollTop = box.scrollHeight;
+  $("chatStatus").textContent = IS_LIVE ? (syncError ? "🔴 Error" : "🟢 Live") : "🟡 Local";
+}
+
+function renderBadges(stats){
+  let got=false;
+  ACHS.forEach(a=>{ if(!state.ach.includes(a.id)&&a.test(stats)){ state.ach.push(a.id); got=true; toast(`🏅 ${a.name} unlocked!`,"gold"); confetti(); blip(990); } });
+  if(got) save();
+  $("badgeCount").textContent = `${state.ach.length} / ${ACHS.length} unlocked`;
+  $("badgeGrid").innerHTML = ACHS.map(a=>`<div class="badge ${state.ach.includes(a.id)?"on":""}"><div class="bicon">${a.icon}</div><div><b>${esc(a.name)}</b><p>${esc(a.desc)}</p></div></div>`).join("");
+}
+
+function refresh(deltaXP=0){
+  const stats = computeStats();
+  updateVisuals(stats); renderNextUp(); renderRevisionQueue(); renderFinalRevision(); renderBadges(stats); renderLeaderboard();
+  if(deltaXP) toast((deltaXP>0?"+":"")+deltaXP+" XP","xp");
+  queueSync();
+}
+
+function toggleLeaf(id, on){
+  const before = computeStats().xp;
+  if(on){ state.done[id]=true; markActivity(); blip(720); }
+  else { delete state.done[id]; delete state.revised[id]; delete state.final[id]; blip(360); }
+  save(); refresh(computeStats().xp - before); applyFilter();
+}
+function toggleParent(pid){
+  const p=PARENT_BY_ID[pid]; if(!p) return;
+  const all=p.leafIds.every(id=>state.done[id]), before=computeStats().xp;
+  if(all){ p.leafIds.forEach(id=>{delete state.done[id];delete state.revised[id];delete state.final[id];}); blip(340); }
+  else { p.leafIds.forEach(id=>{state.done[id]=true;}); markActivity(); blip(780); }
+  save(); refresh(computeStats().xp - before); applyFilter();
+}
+function setRevised(id, on){
+  if(!state.done[id]) return; const before=computeStats().xp;
+  if(on){ state.revised[id]=true; blip(820); } else { delete state.revised[id]; delete state.final[id]; blip(400); }
+  save(); refresh(computeStats().xp - before);
+}
+function setFinal(id, on){
+  if(!state.revised[id]) return; const before=computeStats().xp;
+  if(on){ state.final[id]=true; blip(900); } else { delete state.final[id]; blip(420); }
+  save(); refresh(computeStats().xp - before);
+}
+
+function applyFilter(){
+  const q=$("search").value.trim().toLowerCase(), hideDone=$("onlyUnstudied").checked;
+  LEAVES.forEach(l=>{
+    const row=$(`row-${l.id}`); if(!row) return;
+    const ch=CHAPTERS.find(c=>c.id===l.cid);
+    const hay=`${itemName(l)} ${l.type} ${l.parentName||""} ${ch?chName(ch):""}`.toLowerCase();
+    const match=!q||hay.includes(q), hide=(hideDone&&state.done[l.id])||!match;
+    row.classList.toggle("hide",hide);
+    if(q&&match){
+      const d=$(`chap-${l.cid}`); if(d) d.open=true;
+      if(l.parentId){ const subs=$(`subs-${l.parentId}`), c=document.querySelector(`[data-chev="${l.parentId}"]`); if(subs){subs.hidden=false; if(c) c.classList.add("open");} }
+    }
+  });
+  PARENTS.forEach(p=>{ const g=$(`topic-${p.id}`); if(g) g.classList.toggle("hide", !p.leafIds.some(id=>$(`row-${id}`)&&!$(`row-${id}`).classList.contains("hide"))); });
+  CHAPTERS.forEach(c=>{ const el=$(`chap-${c.id}`); if(el) el.classList.toggle("hide", el.querySelectorAll("[data-leafrow]:not(.hide)").length===0); });
+  DATA.forEach((u,ui)=>{ const el=$(`unit-${ui}`); if(el) el.classList.toggle("hide", el.querySelectorAll("[data-leafrow]:not(.hide)").length===0); });
+}
+
+function switchTab(tab){
+  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active", b.dataset.tab===tab));
+  document.querySelectorAll(".tabpanel").forEach(p=>p.classList.toggle("active", p.id==="tab-"+tab));
+  if(tab==="leaderboard" || tab==="community") pullLive();
+}
+
+document.addEventListener("click", async e=>{
+  const tb = e.target.closest("[data-tab]"); if(tb){ switchTab(tb.dataset.tab); return; }
+  const ec = e.target.closest("[data-edit-chap]");
+  if(ec){ e.preventDefault(); e.stopPropagation(); const ch=CHAPTERS.find(c=>c.id===ec.dataset.editChap);
+    if(ch){ editing={type:"chap",id:ch.id}; $("editTitle").textContent="Edit chapter name"; $("editInput").value=chName(ch); $("editModal").classList.add("show"); setTimeout(()=>$("editInput").focus(),20); } return; }
+  const et = e.target.closest("[data-edit-topic]");
+  if(et){ e.preventDefault(); e.stopPropagation(); const id=et.dataset.editTopic, item=LEAF_BY_ID[id]||PARENT_BY_ID[id];
+    if(item){ editing={type:"topic",id}; $("editTitle").textContent="Edit topic name"; $("editInput").value=itemName(item); $("editModal").classList.add("show"); setTimeout(()=>$("editInput").focus(),20); } return; }
+  const pb = e.target.closest("[data-pbox]"); if(pb){ toggleParent(pb.dataset.pbox); return; }
+  const cv = e.target.closest("[data-chev]") || e.target.closest("[data-phand]");
+  if(cv){ const pid=cv.dataset.chev||cv.dataset.phand, subs=$(`subs-${pid}`), c=document.querySelector(`[data-chev="${pid}"]`);
+    if(subs){ subs.hidden=!subs.hidden; if(c) c.classList.toggle("open",!subs.hidden); if(subs.hidden) openParents.delete(pid); else openParents.add(pid); } return; }
+  const lr = e.target.closest("[data-leafrow]");
+  if(lr && !e.target.closest("input, button")){ toggleLeaf(lr.dataset.leafrow, !state.done[lr.dataset.leafrow]); return; }
+  const jp = e.target.closest("[data-jump]");
+  if(jp){
+    const l=LEAF_BY_ID[jp.dataset.jump]; if(!l) return; switchTab("study");
+    if($("onlyUnstudied").checked && state.done[l.id]){ $("onlyUnstudied").checked=false; applyFilter(); }
+    openChapters.add(l.cid); const d=$(`chap-${l.cid}`); if(d) d.open=true;
+    if(l.parentId){ openParents.add(l.parentId); const s=$(`subs-${l.parentId}`), c=document.querySelector(`[data-chev="${l.parentId}"]`); if(s){s.hidden=false; if(c) c.classList.add("open");} }
+    const row=$(`row-${l.id}`); if(row){ row.classList.remove("hide"); row.scrollIntoView({behavior:"smooth",block:"center"}); row.classList.add("flash"); setTimeout(()=>row.classList.remove("flash"),1200); }
+    return;
+  }
+  if(e.target.closest("#recallDone")){ if(recallId) setRevised(recallId,true); pickRecall(); renderRevisionQueue(); return; }
+  if(e.target.closest("#recallNext")){ pickRecall(); renderRevisionQueue(); return; }
+  const tc = e.target.closest("[data-toggle-comments]");
+  if(tc){ const id=tc.dataset.toggleComments; if(openComments.has(id)) openComments.delete(id); else openComments.add(id); renderFeed(); return; }
+  const up = e.target.closest("[data-up]");
+  if(up){
+    const id=up.dataset.up, uid=state.user?state.user.uid:"anon";
+    if(IS_LIVE){
+      const p=getPosts().find(x=>x.id===id), has=p&&p.upvoters&&p.upvoters[uid];
+      await fetch(`${DB_URL}/posts/${id}/upvoters/${uid}.json`, { method:has?"DELETE":"PUT", body:"true" });
+      await pullLive();
+    } else {
+      if(state.upvotes[id]) delete state.upvotes[id]; else state.upvotes[id]=true;
+      save(); renderFeed();
+    }
+  }
+});
+
+document.addEventListener("submit", async e=>{
+  const cf = e.target.closest("[data-comment-form]");
+  if(cf){
+    e.preventDefault();
+    const pid = cf.dataset.commentForm, inp = cf.querySelector("input"), text = inp.value.trim();
+    if(!text) return;
+    const comment = { author: state.user?state.user.name:"student", text, ts: Date.now() };
+    openComments.add(pid);
+    if(IS_LIVE){
+      await fetch(`${DB_URL}/posts/${pid}/comments.json`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(comment) });
+      inp.value=""; await pullLive();
+    } else {
+      const p = state.posts.find(x=>x.id===pid);
+      if(p){ p.comments = p.comments||{}; p.comments["c"+Date.now()] = comment; save(); renderFeed(); }
+    }
+  }
+});
+
+$("chatForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const text = $("chatInput").value.trim(); if(!text) return;
+  const msg = { author: state.user?state.user.name:"student", text, ts: Date.now() };
+  $("chatInput").value="";
+  if(IS_LIVE){
+    await fetch(`${DB_URL}/chat.json`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(msg) });
+    await pullLive();
+  } else {
+    state.chat.push({ ...msg, id:"m"+Date.now() });
+    if(state.chat.length>60) state.chat=state.chat.slice(-60);
+    save(); renderChat();
+  }
+});
+
+$("postBtn").addEventListener("click", async ()=>{
+  const title=$("postTitle").value.trim(), body=$("postBody").value.trim(), flairKey=$("flairSel").value;
+  if(!title){ toast("Give your post a title first"); return; }
+  const post = { flairKey, title, body:body||"(no text)", author:state.user?state.user.name:"student", ts:Date.now(), baseUp:1, comments:{} };
+  $("postTitle").value=""; $("postBody").value="";
+  if(IS_LIVE){
+    await fetch(`${DB_URL}/posts.json`, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(post) });
+    await pullLive();
+  } else {
+    state.posts.unshift({ ...post, id:"p"+Date.now() }); save(); renderFeed();
+  }
+  toast("Posted to r/PhysicsGrind");
+});
+
+document.addEventListener("change", e=>{
+  if(e.target.matches("[data-leafbox]")) toggleLeaf(e.target.dataset.leafbox, e.target.checked);
+  if(e.target.matches("[data-rev]")) setRevised(e.target.dataset.rev, e.target.checked);
+  if(e.target.matches("[data-unrev]")) setRevised(e.target.dataset.unrev, e.target.checked);
+  if(e.target.matches("[data-final]")) setFinal(e.target.dataset.final, e.target.checked);
+});
+
+$("tree").addEventListener("toggle", e=>{ if(e.target.matches("details.chap")){ const cid=e.target.dataset.cid; if(e.target.open) openChapters.add(cid); else openChapters.delete(cid); } }, true);
+$("search").addEventListener("input", applyFilter);
+$("onlyUnstudied").addEventListener("change", applyFilter);
+
+let allExp=false;
+$("expandAllBtn").addEventListener("click", ()=>{
+  allExp=!allExp;
+  CHAPTERS.forEach(c=>{ const d=$(`chap-${c.id}`); if(d) d.open=allExp; if(allExp) openChapters.add(c.id); else openChapters.delete(c.id); });
+  PARENTS.forEach(p=>{ const s=$(`subs-${p.id}`), ch=document.querySelector(`[data-chev="${p.id}"]`); if(s){s.hidden=!allExp; if(ch) ch.classList.toggle("open",allExp); if(allExp) openParents.add(p.id); else openParents.delete(p.id);} });
+  $("expandAllBtn").textContent=allExp?"Collapse all":"Expand all";
+});
+
+$("editForm").addEventListener("submit", e=>{
+  e.preventDefault(); if(!editing) return;
+  const val=$("editInput").value.trim(); if(!val) return;
+  if(editing.type==="username"){
+    state.user.name=val; $("userNamePill").textContent=val; save(); pushMyProfile().then(pullLive); renderLeaderboard();
+  } else {
+    if(editing.type==="chap") state.chapterNames[editing.id]=val; else state.topicNames[editing.id]=val;
+    save(); buildTree(); refresh(0);
+  }
+  $("editModal").classList.remove("show"); editing=null; toast("Updated");
+});
+$("cancelEdit").addEventListener("click", ()=>$("editModal").classList.remove("show"));
+$("soundBtn").addEventListener("click", ()=>{ state.sound=!state.sound; save(); $("soundBtn").textContent=state.sound?"🔊":"🔇"; if(state.sound) blip(660); });
+$("resetBtn").addEventListener("click", ()=>$("resetModal").classList.add("show"));
+$("cancelReset").addEventListener("click", ()=>$("resetModal").classList.remove("show"));
+$("resetProgressOnly").addEventListener("click", ()=>{ state.done={}; state.revised={}; state.final={}; state.ach=[]; state.streak={days:0,last:null}; save(); $("resetModal").classList.remove("show"); lastLevel=1; buildTree(); refresh(0); toast("Progress reset"); });
+$("resetAllFactory").addEventListener("click", ()=>{ localStorage.removeItem(KEY); location.reload(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ $("editModal").classList.remove("show"); $("resetModal").classList.remove("show"); } });
+
+// Boot
+load();
+checkGate();
+$("soundBtn").textContent = state.sound ? "🔊" : "🔇";
+buildTree();
+lastLevel = computeStats().level;
+refresh(0);
+renderFeed();
+renderChat();
+if(IS_LIVE){
+  pushMyProfile().then(pullLive);
+  setInterval(pullLive, 5000);
+}
+</script>
+</body>
+</html>
