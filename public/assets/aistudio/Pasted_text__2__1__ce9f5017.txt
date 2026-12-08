@@ -1,0 +1,279 @@
+# Main Headline: Class 12 Physics — Complete Study Branch from Your Uploaded Resources
+
+**Legend for question pattern:**  
+`T` = theory/conceptual · `D` = derivation · `N` = numerical · `Diag` = diagram-based · `App` = application/experiment · `Mixed` = combination.  
+**Importance** is a study-priority score out of 10 based on the uploaded HTML guide and standard board-exam emphasis — not an official board mark allocation.
+
+> **Resource coverage note:**  
+> - **2.pdf** gives full **Chapter 1: Electric Charges and Fields** and the beginning of **Chapter 2: Electrostatic Potential and Capacitance**.  
+> - **5.pdf** is only a cover page for **+2 Physics Previous Year Questions 2021–2025, Chapterwise Solved Papers, 10 sets, March & Say exams**. It contains no extractable topic list or question mapping, so I cannot infer exact PYQ frequency from it. Use it as a **practice/question-bank after studying the topics below**.  
+> - The HTML file gives a full **Units I–IX study guide**, including exam strategy and formula quick-reference.
+
+---
+
+## Branch 1 — Unit I: Electrostatics
+
+### Chapter 1 — Electric Charges and Fields
+
+- **Charging by friction and nature of charge** — glass rod + silk, plastic rod + fur; positive/negative charging — `[Imp 7/10 | T + App]`
+- **Conservation of charge during rubbing** — equal and opposite charges; electrons transferred, not created — `[Imp 7/10 | T]`
+- **Basic properties of electric charge** — `[Imp 9/10 | T + N]`
+  - Quantisation of charge: \(q=\pm ne\) — `[Imp 9/10 | T + N]`
+  - Charge is conserved — `[Imp 8/10 | T]`
+  - Additivity of charge: algebraic sum — `[Imp 7/10 | T + N]`
+- **Quantisation numericals** — number of electronic charges in 1 C; electrons in \(-16\,\mu C\) — `[Imp 8/10 | N]`
+- **Coulomb’s law** — statement, formula, vector nature, superposition — `[Imp 10/10 | T + D + N]`
+- **Coulomb-force numericals** — force between two small charged spheres in air — `[Imp 9/10 | N]`
+- **Conceptual true/false checks on charging** — mass change during charging, validity of \(2.5e\), induction does not create new charge, medium reduces force — `[Imp 7/10 | T]`
+- **Electric field** — definition, \(E=F/q\), unit N/C or V/m — `[Imp 9/10 | T + N]`
+- **Electric field due to a point charge** — derivation \(E=\frac{1}{4\pi\varepsilon_0}\frac{q}{r^2}\) — `[Imp 9/10 | D]`
+- **Electric field lines** — `[Imp 8/10 | T + Diag]`
+  - Properties: start at positive, end at negative; radial; no closed loops; never intersect — `[Imp 8/10 | T]`
+  - Diagrams: positive charge, negative charge, two positive charges, dipole — `[Imp 8/10 | Diag]`
+- **Electric flux** — definition, \(\phi=\int E\cdot dS\), unit Nm²/C — `[Imp 8/10 | T + N]`
+- **Electric dipole** — definition, \(+q\) and \(-q\) separated by \(2a\) — `[Imp 8/10 | T + Diag]`
+- **Electric dipole moment** — \(p=q\cdot 2a\), unit C m — `[Imp 8/10 | T + N]`
+- **Polar vs non-polar molecules** — CO₂, CH₄ vs H₂O — `[Imp 6/10 | T]`
+- **Electric field due to a dipole on axial line** — derivation and \(r\gg a\) result — `[Imp 9/10 | D + N]`
+- **Electric field due to a dipole on equatorial line** — derivation and \(r\gg a\) result — `[Imp 9/10 | D + N]`
+- **Relation between axial and equatorial dipole fields** — \(E_{\text{axial}}:E_{\text{equatorial}}=2:1\) — `[Imp 8/10 | T + N]`
+- **Point-charge field numericals in geometry** — fields at points A, B, C for two charges — `[Imp 8/10 | N + Diag]`
+- **Gauss’s theorem proof** — flux through spherical surface enclosing point charge, \(\Phi=q/\varepsilon_0\) — `[Imp 10/10 | D]`
+- **Electric field due to uniformly charged infinitely long wire** — derivation \(E=\lambda/(2\pi\varepsilon_0 r)\) — `[Imp 9/10 | D]`
+- **Electric field due to uniformly charged infinite plane sheet** — derivation \(E=\sigma/(2\varepsilon_0)\) — `[Imp 9/10 | D]`
+- **Electric field due to uniformly charged spherical shell** — `[Imp 9/10 | D + N]`
+  - Outside shell: \(E=\sigma R^2/(\varepsilon_0 r^2)\) — `[Imp 8/10 | D]`
+  - On surface: \(E=\sigma/\varepsilon_0\) — `[Imp 8/10 | D]`
+  - Inside shell: \(E=0\) — `[Imp 8/10 | T]`
+- **Features of Gauss’s law** — any surface, enclosed charge, Gaussian surface, symmetry, inverse-square basis — `[Imp 8/10 | T]`
+- **Gaussian surface** — definition as imaginary closed surface — `[Imp 7/10 | T]`
+- **Electric-flux numericals** — `[Imp 8/10 | N]`
+  - Flux through closed spherical surface enclosing \(q\) — `[Imp 8/10 | N]`
+  - Flux through cube for charge at centre — `[Imp 8/10 | N]`
+  - Flux through one face of cube — `[Imp 8/10 | N]`
+  - Flux through square when charge is above centre — `[Imp 8/10 | N + Diag]`
+  - Closed surface enclosing a dipole: flux zero — `[Imp 7/10 | T + N]`
+- **Electric field due to two parallel plane sheets of charge** — regions I, II, III — `[Imp 8/10 | D + N + Diag]`
+
+### Chapter 2 — Electrostatic Potential and Capacitance
+
+- **Electrostatic potential energy** — definition, work done from infinity, unit joule — `[Imp 8/10 | T + D]`
+- **Electrostatic potential** — definition, \(V=W/q_0\), unit volt — `[Imp 9/10 | T + D]`
+- **Kinetic energy gained by 1 C accelerated through 1 V** — \(KE=qV=1\,J\) — `[Imp 7/10 | N]`
+- **Relation between electric field and potential** — \(E=-dV/dr\), \(V=-\int E\cdot dr\) — `[Imp 9/10 | T + D]`
+- **Potential difference between two points** — definition and formula — `[Imp 8/10 | T + D]`
+- **Electric potential due to a point charge** — derivation \(V=\frac{1}{4\pi\varepsilon_0}\frac{Q}{r}\) — `[Imp 9/10 | D]`
+- **Equipotential surfaces** — perpendicular to field lines — `[Imp 8/10 | T + Diag]`
+- **Potential energy of a system of charges** — two-charge and three-charge expressions; \(U=\frac12\sum_{i\ne j}kq_iq_j/r_{ij}\) — `[Imp 8/10 | D + N]`
+- **Capacitor and capacitance** — \(C=Q/V\), unit farad — `[Imp 9/10 | T + N]`
+- **Parallel-plate capacitor** — \(C=K\varepsilon_0A/d\); effect of dielectric — `[Imp 9/10 | D + N]`
+- **Energy stored in a capacitor** — \(U=\frac12CV^2=Q^2/2C=\frac12QV\) — `[Imp 8/10 | D + N]`
+- **Capacitors in series and parallel** — formulas and conceptual effect — `[Imp 9/10 | T + N]`
+- **Dielectric insertion** — capacitance increases by factor \(K\) — `[Imp 8/10 | T + N]`
+
+---
+
+## Branch 2 — Unit II: Current Electricity
+
+### Chapter 3 — Current Electricity
+
+- **Electric current** — \(I=dQ/dt\), ampere — `[Imp 8/10 | T + N]`
+- **Drift velocity** — \(I=nAev_d\), microscopic origin — `[Imp 9/10 | D + N]`
+- **Ohm’s law** — \(V=IR\), ohmic conductors — `[Imp 9/10 | T + N]`
+- **Resistance and resistivity** — \(R=\rho L/A\) — `[Imp 9/10 | D + N]`
+- **Temperature dependence of resistivity** — \(\rho_T=\rho_0[1+\alpha(T-T_0)]\); metals vs semiconductors — `[Imp 8/10 | T + N]`
+- **Kirchhoff’s laws** — `[Imp 10/10 | T + N + D]`
+  - Junction rule/KCL: \(\Sigma I=0\), conservation of charge — `[Imp 9/10 | T + N]`
+  - Loop rule/KVL: \(\Sigma V=0\), conservation of energy — `[Imp 9/10 | T + N]`
+- **Resistors in series and parallel** — \(R_s=R_1+R_2+\cdots\); \(1/R_p=1/R_1+1/R_2+\cdots\) — `[Imp 9/10 | T + N]`
+- **EMF, terminal voltage and internal resistance** — \(V=\varepsilon-Ir\) — `[Imp 9/10 | T + N]`
+- **Electrical power** — \(P=VI=I^2R=V^2/R\) — `[Imp 8/10 | T + N]`
+- **Wheatstone bridge** — balanced condition \(P/Q=R/S\) — `[Imp 8/10 | T + N + Diag]`
+- **Metre bridge** — \(R/S=\ell/(100-\ell)\), balance length — `[Imp 8/10 | N + App]`
+- **Potentiometer** — potential gradient, comparing EMFs, internal resistance — `[Imp 7/10 | D + App]`
+- **Common circuit-analysis mistakes** — sign convention in KVL, terminal voltage under load, metre-bridge setup — `[Imp 7/10 | T]`
+
+---
+
+## Branch 3 — Unit III: Magnetic Effects of Current and Magnetism
+
+### Chapter 4 — Moving Charges and Magnetism
+
+- **Lorentz force** — \(\vec F=q(\vec E+\vec v\times\vec B)\) — `[Imp 9/10 | T + D + N]`
+- **Magnetic force on moving charge** — perpendicular to velocity and field; does no work — `[Imp 9/10 | T + N]`
+- **Circular motion in uniform magnetic field** — radius \(r=mv/qB\); helix — `[Imp 9/10 | D + N]`
+- **Biot–Savart law** — \(d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec\ell\times\hat r}{r^2}\) — `[Imp 10/10 | D]`
+- **Magnetic field due to long straight wire** — \(B=\mu_0I/(2\pi r)\) — `[Imp 9/10 | D + N]`
+- **Magnetic field at centre of circular loop** — \(B=\mu_0I/(2R)\) — `[Imp 9/10 | D + N]`
+- **Magnetic field of solenoid** — \(B=\mu_0nI\) — `[Imp 9/10 | D + N]`
+- **Magnetic field of toroid** — \(B=\mu_0NI/(2\pi r)\) — `[Imp 7/10 | D + N]`
+- **Ampere’s circuital law** — \(\oint \vec B\cdot d\vec\ell=\mu_0I_{\text{enc}}\) — `[Imp 10/10 | D]`
+- **Force between two parallel current-carrying wires** — \(F/L=\mu_0I_1I_2/(2\pi d)\); attract/repel — `[Imp 8/10 | D + N]`
+- **Galvanometer to ammeter conversion** — shunt \(S=I_gG/(I-I_g)\) — `[Imp 8/10 | D + N]`
+- **Galvanometer to voltmeter conversion** — series resistance \(R=V/I_g-G\) — `[Imp 8/10 | D + N]`
+
+### Chapter 5 — Magnetism and Matter
+
+- **Magnetisation and magnetic susceptibility** — \(M\), \(\chi_m=M/H\) — `[Imp 6/10 | T]`
+- **Diamagnetic materials** — weak negative susceptibility; examples — `[Imp 6/10 | T]`
+- **Paramagnetic materials** — weak positive susceptibility; Curie’s law \(\chi_m=C/T\) — `[Imp 6/10 | T]`
+- **Ferromagnetic materials** — large positive susceptibility; domains; hysteresis — `[Imp 6/10 | T]`
+- **Earth’s magnetic field** — `[Imp 5/10 | T + Diag]`
+  - Magnetic declination — `[Imp 5/10 | T]`
+  - Magnetic dip/inclination — `[Imp 5/10 | T]`
+  - Horizontal and vertical components: \(H=B_E\cos\delta\), \(V=B_E\sin\delta\) — `[Imp 6/10 | T + N]`
+
+---
+
+## Branch 4 — Unit IV: Electromagnetic Induction and Alternating Current
+
+### Chapter 6 — Electromagnetic Induction
+
+- **Magnetic flux** — \(\Phi=\int \vec B\cdot d\vec A=BA\cos\theta\), weber — `[Imp 9/10 | T + N]`
+- **Faraday’s laws of EMI** — induced EMF when flux changes; \(\varepsilon=-N\,d\Phi/dt\) — `[Imp 10/10 | D + N]`
+- **Lenz’s law** — induced current opposes change; energy conservation — `[Imp 9/10 | T + N]`
+- **EMF of rotating rectangular coil** — \(\varepsilon=NBA\omega\sin\omega t=\varepsilon_0\sin\omega t\) — `[Imp 9/10 | D]`
+- **Self-inductance** — \(\varepsilon=-L\,dI/dt\); solenoid \(L=\mu_0n^2V\) — `[Imp 8/10 | D + N]`
+- **Mutual inductance** — \(\varepsilon_2=-M\,dI_1/dt\) — `[Imp 8/10 | D + N]`
+- **Energy stored in an inductor** — \(U=\frac12LI^2\) — `[Imp 8/10 | D + N]`
+
+### Chapter 7 — Alternating Current
+
+- **RMS values** — \(V_{\text{rms}}=V_0/\sqrt2\), \(I_{\text{rms}}=I_0/\sqrt2\) — `[Imp 9/10 | T + N]`
+- **Average AC power and power factor** — \(P=V_{\text{rms}}I_{\text{rms}}\cos\phi\) — `[Imp 9/10 | T + N]`
+- **Reactance and impedance** — `[Imp 9/10 | T + N]`
+  - Pure resistor: \(Z=R\), phase 0° — `[Imp 7/10 | T + N]`
+  - Pure inductor: \(X_L=\omega L=2\pi fL\), \(V\) leads \(I\) by 90° — `[Imp 8/10 | T + N]`
+  - Pure capacitor: \(X_C=1/(\omega C)\), \(V\) lags \(I\) by 90° — `[Imp 8/10 | T + N]`
+  - Series RLC: \(Z=\sqrt{R^2+(X_L-X_C)^2}\), \(\tan\phi=(X_L-X_C)/R\) — `[Imp 9/10 | D + N]`
+- **Series RLC resonance** — \(\omega_0=1/\sqrt{LC}\); minimum \(Z=R\), maximum current, power factor 1 — `[Imp 9/10 | T + N]`
+- **Quality factor** — \(Q=\omega_0L/R\), sharpness of resonance — `[Imp 7/10 | T + N]`
+- **Transformer** — \(V_s/V_p=N_s/N_p=I_p/I_s\); step-up/step-down; losses — `[Imp 8/10 | T + N + App]`
+- **Wattless current** — pure \(L\) or \(C\) circuit, average power zero — `[Imp 7/10 | T]`
+
+---
+
+## Branch 5 — Unit V: Electromagnetic Waves
+
+### Chapter 8 — Electromagnetic Waves
+
+- **Maxwell’s displacement current** — \(I_d=\varepsilon_0\,d\Phi_E/dt\) — `[Imp 7/10 | T + D]`
+- **Modified Ampere–Maxwell law** — \(\oint \vec B\cdot d\vec\ell=\mu_0(I+I_d)\) — `[Imp 7/10 | D]`
+- **Properties of EM waves** — transverse; \(\vec E\perp\vec B\perp\) propagation; \(c=1/\sqrt{\mu_0\varepsilon_0}\); \(E_0/B_0=c\); energy/momentum; no medium — `[Imp 8/10 | T + N]`
+- **Intensity of EM wave** — \(I=\frac12c\varepsilon_0E_0^2\) — `[Imp 6/10 | T + N]`
+- **Electromagnetic spectrum** — radio, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays; sources/uses — `[Imp 7/10 | T + App]`
+
+---
+
+## Branch 6 — Unit VI: Optics
+
+### Chapter 9 — Ray Optics and Optical Instruments
+
+- **Reflection at curved mirrors** — mirror formula \(1/v+1/u=1/f=2/R\); magnification \(m=-v/u\); sign convention — `[Imp 9/10 | T + D + N]`
+- **Refraction and Snell’s law** — \(n_1\sin\theta_1=n_2\sin\theta_2\) — `[Imp 8/10 | T + N]`
+- **Total internal reflection** — critical angle \(\theta_c=\sin^{-1}(n_2/n_1)\); optical fibres, diamonds, binoculars — `[Imp 8/10 | T + N + App]`
+- **Thin lens formula and lens maker’s equation** — \(1/v-1/u=1/f\); \(1/f=(n-1)(1/R_1-1/R_2)\) — `[Imp 9/10 | D + N]`
+- **Power of a lens** — \(P=1/f\) dioptre; lenses in contact \(P=P_1+P_2\) — `[Imp 8/10 | T + N]`
+- **Optical instruments** — `[Imp 7/10 | T + D + N]`
+  - Simple microscope — \(m=1+D/f\) — `[Imp 6/10 | T + N]`
+  - Compound microscope — \(m=m_o\times m_e\) — `[Imp 7/10 | T + N]`
+  - Astronomical telescope — \(m=-f_o/f_e\) — `[Imp 7/10 | T + N]`
+  - Reflecting telescope — concave mirror objective; no chromatic aberration — `[Imp 6/10 | T]`
+
+### Chapter 10 — Wave Optics
+
+- **Huygens’ principle** — secondary wavelets; new wavefront as envelope — `[Imp 8/10 | T + D]`
+- **Young’s double-slit experiment** — `[Imp 10/10 | D + N + Diag]`
+  - Fringe width \(\beta=\lambda D/d\) — `[Imp 10/10 | D + N]`
+  - Bright fringe position \(y_n=n\lambda D/d\) — `[Imp 8/10 | N]`
+  - Dark fringe position \(y_n=(2n-1)\lambda D/(2d)\) — `[Imp 8/10 | N]`
+  - Intensity distribution \(I=4I_0\cos^2(\delta/2)\) — `[Imp 7/10 | T + N]`
+- **Single-slit diffraction** — central maximum width \(2\lambda D/a\); minima \(a\sin\theta=m\lambda\) — `[Imp 8/10 | D + N + Diag]`
+- **Polarisation** — transverse nature; Polaroid — `[Imp 7/10 | T + Diag]`
+  - Malus’s law: \(I=I_0\cos^2\theta\) — `[Imp 8/10 | T + N]`
+  - Brewster’s law: \(\tan\theta_B=n\) — `[Imp 7/10 | T + N]`
+- **YDSE vs single-slit diffraction** — equal-intensity fringes vs central maximum dominance — `[Imp 7/10 | T]`
+
+---
+
+## Branch 7 — Unit VII: Dual Nature of Radiation and Matter
+
+### Chapter 11 — Dual Nature of Radiation and Matter
+
+- **Photoelectric effect** — observations and Einstein’s explanation — `[Imp 10/10 | T + D + N]`
+- **Photon energy** — \(E=h\nu\) — `[Imp 9/10 | T + N]`
+- **Work function and threshold frequency** — \(\phi_0\), \(\nu_0=\phi_0/h\) — `[Imp 9/10 | T + N]`
+- **Einstein photoelectric equation** — \(K_{\max}=h\nu-\phi_0=eV_0\) — `[Imp 10/10 | D + N]`
+- **Stopping potential** — \(V_0\), minimum retarding voltage — `[Imp 9/10 | T + N]`
+- **Classical wave theory vs photon model** — threshold frequency, intensity dependence, instantaneous emission — `[Imp 7/10 | T]`
+- **de Broglie hypothesis** — matter waves, \(\lambda=h/p=h/(mv)\) — `[Imp 9/10 | T + D + N]`
+- **de Broglie wavelength of accelerated electron** — \(\lambda=1.227/\sqrt V\) nm — `[Imp 8/10 | D + N]`
+- **Davisson–Germer experiment** — electron diffraction confirms matter waves — `[Imp 7/10 | T + App]`
+- **Why macroscopic objects show no wave nature** — tiny de Broglie wavelength — `[Imp 6/10 | T]`
+
+---
+
+## Branch 8 — Unit VIII: Atoms and Nuclei
+
+### Chapter 12 — Atoms
+
+- **Rutherford nuclear model** — scattering experiment; tiny massive positive nucleus — `[Imp 8/10 | T + Diag]`
+- **Bohr’s postulates** — quantised angular momentum \(mvr=nh/2\pi\); no radiation in allowed orbits; transitions emit/absorb — `[Imp 9/10 | T + D]`
+- **Bohr radius** — \(r_n=n^2a_0\), \(a_0=0.529\) Å — `[Imp 8/10 | D + N]`
+- **Bohr energy levels** — \(E_n=-13.6/n^2\) eV for hydrogen — `[Imp 9/10 | D + N]`
+- **Hydrogen spectral series** — Lyman, Balmer, Paschen, Brackett, Pfund — `[Imp 8/10 | T + N]`
+- **Rydberg formula** — \(1/\lambda=R_H(1/n_1^2-1/n_2^2)\) — `[Imp 8/10 | D + N]`
+
+### Chapter 13 — Nuclei
+
+- **Nuclear size and density** — \(R=R_0A^{1/3}\), constant nuclear density — `[Imp 6/10 | T + N]`
+- **Strong nuclear force** — short range, stronger than Coulomb — `[Imp 6/10 | T]`
+- **Mass defect and binding energy** — \(\Delta m\), \(E_B=\Delta m\,c^2\) — `[Imp 8/10 | D + N]`
+- **Binding energy per nucleon curve** — peak near iron-56; fusion and fission release energy — `[Imp 8/10 | T + Diag]`
+- **Radioactivity** — `[Imp 9/10 | T + N]`
+  - Alpha decay — \(A-4\), \(Z-2\) — `[Imp 8/10 | T + N]`
+  - Beta decay — \(Z+1\), \(A\) unchanged — `[Imp 8/10 | T + N]`
+  - Gamma decay — \(A,Z\) unchanged; high-energy photon — `[Imp 7/10 | T]`
+- **Radioactive decay law** — \(N=N_0e^{-\lambda t}\) — `[Imp 9/10 | D + N]`
+- **Half-life and activity** — \(T_{1/2}=0.693/\lambda\); \(A=\lambda N\); Bq, Ci — `[Imp 9/10 | T + N]`
+- **Atomic mass unit conversion** — \(1\,u=931.5\) MeV — `[Imp 8/10 | N]`
+
+---
+
+## Branch 9 — Unit IX: Semiconductor Devices
+
+### Chapter 14 — Semiconductor Electronics
+
+- **Energy bands** — valence band, conduction band, band gap — `[Imp 7/10 | T + Diag]`
+- **Conductors, semiconductors, insulators** — \(E_g=0\), \(0.1–3\) eV, \(>3\) eV — `[Imp 7/10 | T]`
+- **Intrinsic semiconductor** — \(n=p=n_i\); temperature dependence — `[Imp 7/10 | T + N]`
+- **Doping** — pentavalent → n-type; trivalent → p-type; \(np=n_i^2\) — `[Imp 8/10 | T + N]`
+- **p–n junction and depletion region** — contact potential; built-in field — `[Imp 9/10 | T + Diag]`
+- **Forward and reverse bias of diode** — barrier changes; one-way current — `[Imp 9/10 | T + Diag]`
+- **Rectifiers** — half-wave and full-wave bridge rectifier — `[Imp 8/10 | T + Diag + App]`
+- **Zener diode and voltage regulator** — controlled breakdown, \(V_Z\) — `[Imp 8/10 | T + App]`
+- **BJT transistor** — emitter, base, collector; common-emitter configuration — `[Imp 8/10 | T + Diag]`
+- **Transistor current gain** — \(\beta=I_C/I_B\); \(\alpha=I_C/I_E\); relation \(\beta=\alpha/(1-\alpha)\) — `[Imp 8/10 | T + N]`
+- **Transistor as amplifier/switch** — active, saturation, cut-off; voltage gain \(A_v=-\beta R_C/R_{\text{in}}\) — `[Imp 8/10 | D + N]`
+- **Logic gates** — NOT, AND, OR, NAND, NOR; truth tables — `[Imp 7/10 | T + Diag]`
+- **Universal gates** — NAND/NOR can build any logic function — `[Imp 7/10 | T]`
+- **Optoelectronic devices** — photodiode, LED, solar cell; \(\lambda=hc/E_g\) — `[Imp 5/10 | T + App]`
+
+---
+
+## Branch 10 — Exam Strategy, Must-Know Derivations and Formula Revision
+
+- **Must-know 5-mark derivations** — `[Imp 10/10 | D]`  
+  Electric dipole axial/equatorial field; Gauss’s law for spherical shell; \(R=\rho L/A\) from drift velocity; Biot–Savart field on loop axis; rotating-coil EMF; lens maker’s equation; YDSE fringe width; Bohr \(r_n\) and \(E_n\); de Broglie wavelength of accelerated electron; CE transistor voltage gain.
+- **Formula quick-reference tables** — Coulomb, electric field, capacitance, Ohm, magnetic force, solenoid, induced EMF, RLC impedance, lens formula, YDSE, photoelectric effect, de Broglie, Bohr energy, radioactive decay, transistor gain — `[Imp 9/10 | Revision]`
+- **High-yield exam tips** — draw diagrams for Coulomb/field problems; \(E=0\) inside conductor/hollow sphere; dielectric increases \(C\); equipotentials perpendicular to field lines; series capacitors decrease \(C\), parallel increase \(C\) — `[Imp 8/10 | T + Strategy]`
+- **Common mistakes to avoid** — KVL sign convention; terminal voltage under load; metre-bridge gap setup; YDSE vs diffraction confusion; transformer primary/secondary labelling — `[Imp 8/10 | Strategy]`
+- **Previous-year practice from 5.pdf** — 10 sets, March & Say exams 2021–2025; use after finishing each branch — `[Imp 10/10 | Practice]`
+
+---
+
+## Quick Priority Order if You Have Limited Time
+
+1. **Highest priority (9–10/10):** Coulomb’s law, electric field/dipole fields, Gauss’s law derivations, potential/capacitance, drift velocity + Ohm’s law + Kirchhoff, Biot–Savart + Ampere’s law, Faraday/Lenz + AC RLC resonance, YDSE, photoelectric effect + de Broglie, Bohr model + radioactivity, p–n diode/rectifier/transistor.
+2. **Medium priority (7–8/10):** field-line diagrams, flux numericals, capacitor combinations, Wheatstone/metre bridge, transformer, EM spectrum, optical instruments, diffraction/polarisation, logic gates.
+3. **Lower priority (5–6/10):** Earth’s magnetism details, magnetic material classifications, optoelectronic devices, some application-only topics — but still read once for MCQs/assertion-reason.

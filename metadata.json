@@ -1,0 +1,6 @@
+{
+  "name": "Physics Quest — Study Tracker",
+  "description": "A focused, RPG-inspired study tracker with Chapter Tracker, Revision Queue, and Final Revision workflow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

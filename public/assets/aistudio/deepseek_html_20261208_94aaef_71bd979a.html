@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics Quest — Class 12 Study Tracker</title>
+<style>
+  :root{
+    --bg:#0a0e1a; --bg2:#0f1526; --card:#141c30; --line:#22304d;
+    --txt:#e8eefc; --dim:#8ea0c0;
+    --cyan:#38e1ff; --violet:#8b5cf6; --gold:#ffcf5c; --green:#3ddc84; --pink:#ff5c8a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgba(56,225,255,.13), transparent 60%),
+      radial-gradient(800px 500px at 88% 0%, rgba(139,92,246,.15), transparent 60%),
+      var(--bg);
+    color:var(--txt);
+    font:15px/1.55 ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;
+    padding-bottom:60px;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+  /* ================= HEADER / HUD ================= */
+  .hud{
+    position:sticky;top:0;z-index:60;
+    background:rgba(10,14,26,.86);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    padding:12px 0 10px;
+  }
+  .hud-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .logo{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;
+    background:linear-gradient(135deg,rgba(56,225,255,.18),rgba(139,92,246,.25));
+    border:1px solid #2b3d5e;box-shadow:0 0 22px rgba(56,225,255,.25) inset;
+  }
+  .brand h1{margin:0;font-size:17px;letter-spacing:2.4px;font-weight:800;
+    background:linear-gradient(90deg,#7ef0ff,#c4b5fd 60%,#ffb3d1);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand p{margin:0;font-size:11px;color:var(--dim);letter-spacing:.6px}
+  .hud-stats{display:flex;gap:9px}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:5px 11px;min-width:70px;text-align:center;
+  }
+  .stat b{display:block;font-size:15px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#dff4ff}
+  .stat span{font-size:9.5px;text-transform:uppercase;letter-spacing:1px;color:var(--dim)}
+
+  .levelrow{display:flex;align-items:center;gap:14px;margin-top:11px}
+  .lvl{
+    flex:0 0 auto;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;
+    background:linear-gradient(160deg,#1b2742,#111a2c);
+    border:1px solid #33486d;
+    box-shadow:0 0 26px rgba(139,92,246,.35),0 0 0 1px rgba(56,225,255,.12) inset;
+    line-height:1;
+  }
+  .lvl span{font-size:9px;letter-spacing:2px;color:var(--dim);display:block;text-align:center}
+  .lvl b{font-size:24px;font-family:ui-monospace,Menlo,monospace;color:#fff;
+    text-shadow:0 0 16px rgba(56,225,255,.7)}
+  .barwrap{flex:1;min-width:0}
+  .xpbar{
+    height:30px;border-radius:99px;background:#0b1224;border:1px solid #26374f;
+    overflow:hidden;position:relative;box-shadow:inset 0 3px 14px rgba(0,0,0,.65);
+  }
+  .xpbar .fill{
+    height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,#22d3ee,#8b5cf6 55%,#f472b6);
+    transition:width .55s cubic-bezier(.2,.9,.2,1);
+    box-shadow:0 0 22px rgba(139,92,246,.65);
+  }
+  .xpbar .shine{
+    position:absolute;inset:0;
+    background:linear-gradient(100deg,transparent 32%,rgba(255,255,255,.30) 50%,transparent 68%);
+    transform:translateX(-100%);animation:shine 3.6s ease-in-out infinite;
+  }
+  @keyframes shine{0%{transform:translateX(-100%)}55%{transform:translateX(100%)}100%{transform:translateX(100%)}}
+  .barlabels{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:11px;color:var(--dim)}
+  .barlabels #lvlTitle{color:#c9b8ff;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+  .barlabels #xpText{font-family:ui-monospace,Menlo,monospace;color:#a9e9ff}
+
+  /* ================= TABS ================= */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 14px}
+  .tabs button{
+    background:var(--card);border:1px solid var(--line);color:var(--dim);
+    padding:9px 15px;border-radius:11px;font-size:13px;font-weight:600;cursor:pointer;
+    transition:.18s;
+  }
+  .tabs button:hover{color:#fff;border-color:#3a5175;transform:translateY(-1px)}
+  .tabs button.active{
+    color:#04121f;border-color:transparent;
+    background:linear-gradient(135deg,#67e8f9,#a78bfa);
+    box-shadow:0 6px 22px rgba(103,232,249,.28);
+  }
+  .tabpanel{display:none}
+  .tabpanel.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ================= TOOLBAR ================= */
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .search{
+    flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);
+    border-radius:11px;padding:10px 13px;color:var(--txt);font-size:13.5px;outline:none;
+  }
+  .search:focus{border-color:#4a6b9a;box-shadow:0 0 0 3px rgba(56,225,255,.12)}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);
+    padding:9px 13px;border-radius:11px;font-size:12.5px;color:var(--dim);cursor:pointer;user-select:none;
+  }
+  .chip input{accent-color:#67e8f9}
+  .chip:hover{color:#fff}
+  .nextup{
+    display:flex;gap:9px;align-items:center;flex-wrap:wrap;
+    background:linear-gradient(120deg,rgba(56,225,255,.09),rgba(139,92,246,.11));
+    border:1px solid #2b3d5e;border-radius:12px;padding:11px 14px;margin-bottom:14px;font-size:13px;
+  }
+  .nextup .nu-label{font-size:9.5px;letter-spacing:1.6px;color:#67e8f9;font-weight:800}
+  .nextup b{color:#fff}
+
+  /* ================= TREE ================= */
+  .unit{
+    background:linear-gradient(180deg,rgba(20,28,48,.85),rgba(15,21,38,.85));
+    border:1px solid var(--line);border-radius:15px;padding:14px 15px;margin-bottom:15px;
+  }
+  .unit-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .unit-head h3{margin:0;font-size:14.5px;letter-spacing:.4px;color:#cfe6ff}
+  .unit-progress{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--dim);
+    font-family:ui-monospace,Menlo,monospace}
+  .minibar{width:110px;height:7px;border-radius:99px;background:#0b1224;border:1px solid #24334f;overflow:hidden}
+  .minibar i{display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,#22d3ee,#a78bfa);transition:width .45s ease}
+  .chapter{margin-top:12px;border-top:1px dashed #1e2b44;padding-top:10px}
+  .chapter-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .chapter-head h4{margin:0;font-size:12.5px;color:#9fb6d6;letter-spacing:.5px;text-transform:uppercase}
+  .cright{display:flex;align-items:center;gap:8px;font-size:10.5px;color:#6f8099;font-family:ui-monospace,Menlo,monospace}
+
+  .leafrow{
+    display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;
+    border:1px solid transparent;cursor:pointer;transition:.15s;margin-top:3px;
+  }
+  .leafrow:hover{background:#182238;border-color:#24334f}
+  .leafrow.done{background:rgba(61,220,132,.05)}
+  .leafrow.done .lname{color:#6f8099;text-decoration:line-through;text-decoration-color:rgba(61,220,132,.75)}
+  .leafrow.flash{animation:flash .35s ease 3;border-color:#67e8f9}
+  @keyframes flash{50%{background:rgba(56,225,255,.20)}}
+  .lname{flex:1;min-width:0;font-size:13.6px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;flex:0 0 auto}
+  .tag{font-size:10px;padding:1.5px 7px;border-radius:6px;border:1px solid var(--line);
+    color:var(--dim);font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+  .tag.imp{color:#ffe08a;border-color:#5a4a1e;background:#2a2413}
+  .tag.imp.i9,.tag.imp.i10{color:#ffb3b3;border-color:#6b2b2b;background:#2e1616}
+  .tag.type{color:#8fd6ff;border-color:#1f3a52;background:#12202e}
+  .xpbadge{flex:0 0 auto;font-size:10.5px;color:#67e8f9;font-family:ui-monospace,Menlo,monospace;opacity:.75}
+
+  .box{
+    width:19px;height:19px;flex:0 0 auto;border-radius:6px;border:2px solid #3a4d6e;
+    background:#0d1526;display:grid;place-items:center;cursor:pointer;padding:0;transition:.15s;
+  }
+  .box:hover{border-color:#67e8f9}
+  .box.on{background:linear-gradient(135deg,#22d3ee,#8b5cf6);border-color:#7dd3fc;
+    box-shadow:0 0 14px rgba(56,225,255,.65)}
+  .box.on::after{content:'✓';font-size:12px;font-weight:900;color:#04121f}
+  .box.part{background:#28405e;border-color:#4f7ba8}
+  .box.part::after{content:'–';font-size:12px;font-weight:900;color:#cfe4ff}
+
+  .topic{margin-top:4px}
+  .topic-head{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:10px;cursor:pointer}
+  .topic-head:hover{background:#182238}
+  .topic.done .tname{color:#6f8099}
+  .tname{flex:1;min-width:0;font-size:13.8px;font-weight:600;color:#dfeaff}
+  .cnt{font-size:10.5px;color:#6f8099;font-family:ui-monospace,Menlo,monospace;flex:0 0 auto}
+  .chev{
+    background:none;border:none;color:#7d93b5;font-size:13px;cursor:pointer;padding:0 2px;
+    transition:transform .2s;flex:0 0 auto;line-height:1;
+  }
+  .chev.open{transform:rotate(90deg);color:#67e8f9}
+  .subs{margin-left:26px;border-left:2px solid #1d2a42;padding-left:8px}
+  .subs[hidden]{display:none}
+  .hide{display:none !important}
+
+  /* ================= BUTTONS ================= */
+  .btn{
+    background:linear-gradient(135deg,#67e8f9,#a78bfa);border:none;color:#04121f;
+    padding:9px 16px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer;
+    transition:.18s;box-shadow:0 6px 18px rgba(103,232,249,.22);
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 9px 24px rgba(103,232,249,.32)}
+  .btn.ghost{background:var(--card);color:#cfe6ff;border:1px solid var(--line);box-shadow:none}
+  .btn.small{padding:5px 11px;font-size:11.5px;border-radius:8px}
+  .btn.danger{background:linear-gradient(135deg,#ff7a8a,#ff5c8a);color:#2a0710}
+
+  /* ================= REVISION ================= */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:15px}
+  .panel h3{margin:0 0 10px;font-size:14.5px;color:#cfe6ff;letter-spacing:.4px}
+  .revbar{height:14px;border-radius:99px;background:#0b1224;border:1px solid #24334f;overflow:hidden;margin:9px 0 7px}
+  .revbar i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#3ddc84,#67e8f9);transition:width .45s ease}
+  .revmeta{font-size:11.5px;color:var(--dim);font-family:ui-monospace,Menlo,monospace}
+  .recall{
+    background:linear-gradient(130deg,rgba(255,207,92,.09),rgba(255,92,138,.08));
+    border:1px solid #4a3d22;border-radius:13px;padding:14px;margin-top:6px;
+  }
+  .recall .rlabel{font-size:9.5px;letter-spacing:1.8px;color:var(--gold);font-weight:800}
+  .recall .rname{font-size:16px;font-weight:700;margin:7px 0;color:#fff}
+  .recall .rhint{font-size:11.5px;color:#a8b8d0;margin-bottom:11px}
+  .rowbtns{display:flex;gap:8px;flex-wrap:wrap}
+  .revitem{
+    display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;
+    border:1px solid transparent;font-size:13px;
+  }
+  .revitem:hover{background:#182238;border-color:#24334f}
+  .revitem.revd .rname2{color:#6f8099}
+  .rname2{flex:1;min-width:0}
+  .revunit{margin:13px 0 5px;font-size:11px;letter-spacing:1.2px;color:#7d93b5;text-transform:uppercase}
+  .empty{color:var(--dim);font-size:13px;padding:8px 2px}
+  .btn.rev{background:#1b2742;border:1px solid #33486d;color:#a8f0c6;font-weight:700;font-size:11.5px;padding:5px 11px;border-radius:8px;cursor:pointer}
+  .btn.rev.on{background:linear-gradient(135deg,#3ddc84,#67e8f9);color:#04211a;border-color:transparent}
+
+  /* ================= COMMUNITY ================= */
+  .subhead{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(120deg,rgba(255,92,138,.10),rgba(139,92,246,.10));
+    border:1px solid #3a2b47;border-radius:15px;padding:14px 16px;margin-bottom:14px;
+  }
+  .subhead .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;
+    background:linear-gradient(135deg,#ff5c8a,#8b5cf6);box-shadow:0 0 22px rgba(255,92,138,.4)}
+  .subhead h3{margin:0;font-size:16px}
+  .subhead p{margin:0;font-size:11.5px;color:var(--dim)}
+  .composer{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:15px}
+  .composer input,.composer textarea,.composer select{
+    width:100%;background:#0d1526;border:1px solid #24334f;border-radius:9px;
+    padding:9px 11px;color:var(--txt);font-size:13px;font-family:inherit;margin-bottom:8px;outline:none;
+  }
+  .composer textarea{resize:vertical}
+  .composer input:focus,.composer textarea:focus,.composer select:focus{border-color:#4a6b9a}
+  .crow{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+  .note{font-size:11px;color:#6f8099;font-style:italic}
+  .post{
+    display:flex;gap:11px;background:var(--card);border:1px solid var(--line);
+    border-radius:13px;padding:13px;margin-bottom:11px;transition:.16s;
+  }
+  .post:hover{border-color:#31456a;transform:translateY(-1px)}
+  .votes{display:flex;flex-direction:column;align-items:center;gap:3px;flex:0 0 auto;min-width:38px}
+  .up{
+    background:#0d1526;border:1px solid #24334f;color:#8ea0c0;border-radius:7px;
+    width:30px;height:26px;cursor:pointer;font-size:12px;transition:.15s;
+  }
+  .up:hover{border-color:#67e8f9;color:#67e8f9}
+  .up.on{background:linear-gradient(135deg,#67e8f9,#a78bfa);color:#04121f;border-color:transparent;font-weight:900}
+  .votes span{font-size:11.5px;font-family:ui-monospace,Menlo,monospace;color:#a8b8d0}
+  .post-body{flex:1;min-width:0}
+  .post-meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:11px;color:#6f8099;margin-bottom:5px}
+  .flair{font-size:10px;padding:1.5px 7px;border-radius:6px;font-weight:800;letter-spacing:.4px}
+  .f-motivation{background:#12281c;color:#7ef0b0;border:1px solid #24503a}
+  .f-doubt{background:#2a2413;color:#ffd98a;border:1px solid #5a4a1e}
+  .f-meme{background:#2a1220;color:#ffb3d1;border:1px solid #5a2a42}
+  .f-resource{background:#12202e;color:#8fd6ff;border:1px solid #1f3a52}
+  .f-tips{background:#20162e;color:#c4b5fd;border:1px solid #3d2a5c}
+  .post-body h4{margin:0 0 5px;font-size:14px;color:#eaf2ff}
+  .post-body p{margin:0 0 7px;font-size:13px;color:#b9c9e0}
+  .post-foot{font-size:11px;color:#6f8099}
+
+  /* ================= BADGES ================= */
+  .badgegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:11px}
+  .badge{
+    display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);
+    border-radius:13px;padding:13px;opacity:.5;transition:.2s;
+  }
+  .badge.on{
+    opacity:1;border-color:#3f5f8a;
+    background:linear-gradient(130deg,rgba(56,225,255,.10),rgba(139,92,246,.12));
+    box-shadow:0 0 22px rgba(56,225,255,.12);
+  }
+  .bicon{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:0 0 auto;
+    background:#0d1526;border:1px solid #24334f;color:#6f8099;
+  }
+  .badge.on .bicon{background:linear-gradient(135deg,#67e8f9,#a78bfa);color:#04121f;border-color:transparent}
+  .badge b{font-size:13px;display:block;color:#eaf2ff}
+  .badge p{margin:2px 0 0;font-size:11.5px;color:var(--dim)}
+
+  /* ================= TOASTS / CONFETTI ================= */
+  #toastWrap{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:200;
+    display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+  .toast{
+    background:#12203a;border:1px solid #3a5175;color:#dff4ff;padding:9px 17px;border-radius:99px;
+    font-size:13px;font-weight:700;box-shadow:0 10px 34px rgba(0,0,0,.55);
+    animation:pop .28s cubic-bezier(.2,1.4,.4,1);transition:.4s;
+  }
+  .toast.xp{background:linear-gradient(135deg,#123a4a,#221a44);border-color:#3d6f8e;color:#8ff0ff}
+  .toast.gold{background:linear-gradient(135deg,#3a2e10,#2a1a3a);border-color:#8a6a20;color:#ffe08a}
+  .toast.out{opacity:0;transform:translateY(-12px)}
+  @keyframes pop{from{opacity:0;transform:scale(.85) translateY(-8px)}to{opacity:1;transform:none}}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:190;overflow:hidden}
+  #confetti i{position:absolute;top:-16px;width:8px;height:14px;border-radius:2px;
+    animation:fall linear forwards;transform-origin:center}
+  @keyframes fall{to{transform:translateY(105vh) rotate(var(--r))}}
+
+  footer{max-width:1080px;margin:26px auto 0;padding:0 16px;display:flex;
+    justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:#5f7291}
+
+  @media (max-width:760px){
+    .hud-stats{display:none}
+    .xpbar{height:22px}
+    .lvl{width:52px;height:52px;border-radius:14px}
+    .lvl b{font-size:20px}
+    .lname,.tname{font-size:13px}
+    .xpbadge{display:none}
+    .tags .tag.type{display:none}
+    .minibar{width:70px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HUD ================= -->
+<header class="hud">
+  <div class="wrap">
+    <div class="hud-top">
+      <div class="brand">
+        <span class="logo">⚡</span>
+        <div>
+          <h1>PHYSICS QUEST</h1>
+          <p>Class 12 · Study Tracker</p>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <div class="stat"><b id="statXP">0</b><span>XP</span></div>
+        <div class="stat"><b id="statDone">0</b><span>Topics</span></div>
+        <div class="stat"><b id="statRev">0</b><span>Revised</span></div>
+        <div class="stat"><b id="statStreak">0</b><span>Day streak</span></div>
+      </div>
+    </div>
+    <div class="levelrow">
+      <div class="lvl"><div><span>LV</span><b id="lvlNum">1</b></div></div>
+      <div class="barwrap">
+        <div class="xpbar">
+          <div class="fill" id="xpFill"></div>
+          <div class="shine"></div>
+        </div>
+        <div class="barlabels">
+          <span id="lvlTitle">Spark</span>
+          <span id="xpText">0 / 100 XP</span>
+          <span id="overallText">0% syllabus</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs">
+    <button class="active" data-tab="study">📚 Study Tree</button>
+    <button data-tab="revision">🔁 Revision</button>
+    <button data-tab="community">👾 r/PhysicsGrind</button>
+    <button data-tab="badges">🏅 Achievements</button>
+  </nav>
+
+  <!-- ================= STUDY ================= -->
+  <section class="tabpanel active" id="tab-study">
+    <div class="toolbar">
+      <input class="search" id="search" placeholder="Search a topic, type (D = derivation, N = numerical)…">
+      <label class="chip"><input type="checkbox" id="onlyUnstudied"> Hide studied</label>
+      <button class="btn ghost small" id="soundBtn" title="Toggle sound">🔇 Sound off</button>
+    </div>
+    <div class="nextup" id="nextUp"></div>
+    <div id="tree"></div>
+  </section>
+
+  <!-- ================= REVISION ================= -->
+  <section class="tabpanel" id="tab-revision">
+    <div class="panel">
+      <h3>Revision progress</h3>
+      <div class="revbar"><i id="revFill"></i></div>
+      <div class="revmeta" id="revMeta">0 / 0 revised</div>
+    </div>
+    <div class="panel">
+      <h3>⚡ Rapid recall</h3>
+      <p class="note" style="margin:0 0 8px">Explain the topic out loud in 30 seconds — formula, setup, and the “why”. Then mark it revised.</p>
+      <div id="recallBox"></div>
+    </div>
+    <div class="panel">
+      <h3>Everything you've studied</h3>
+      <div id="revList"></div>
+    </div>
+  </section>
+
+  <!-- ================= COMMUNITY ================= -->
+  <section class="tabpanel" id="tab-community">
+    <div class="subhead">
+      <div class="avatar">👾</div>
+      <div>
+        <h3>r/PhysicsGrind</h3>
+        <p>128k grinding · 4.2k online · memes, doubts, derivations</p>
+      </div>
+    </div>
+    <div class="composer">
+      <select id="flairSel">
+        <option value="motivation">Motivation</option>
+        <option value="doubt">Doubt</option>
+        <option value="tips">Tips</option>
+        <option value="meme">Meme</option>
+        <option value="resource">Resource</option>
+      </select>
+      <input id="postTitle" maxlength="100" placeholder="Title">
+      <textarea id="postBody" rows="2" placeholder="Say something useful (or cursed)…"></textarea>
+      <div class="crow">
+        <button class="btn" id="postBtn">Post</button>
+        <span class="note">Local mock feed — saved only in your browser, nothing is sent anywhere.</span>
+      </div>
+    </div>
+    <div id="feed"></div>
+  </section>
+
+  <!-- ================= BADGES ================= -->
+  <section class="tabpanel" id="tab-badges">
+    <div class="panel">
+      <h3>Achievements <span class="note" id="badgeCount" style="font-style:normal"></span></h3>
+      <div class="badgegrid" id="badgeGrid"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Progress is stored locally in this browser.</span>
+    <button class="btn danger small" id="resetBtn">Reset all progress</button>
+  </footer>
+</div>
+
+<div id="toastWrap"></div>
+<div id="confetti"></div>
+
+<script>
+/* ============================================================
+   1. DATA
+   ============================================================ */
+const t = (name, imp, type, subs) => ({ name, imp, type, subs });
+const s = (name, imp, type) => ({ name, imp, type });
+
+const DATA = [
+  { name: "Unit I — Electrostatics", chapters: [
+    { name: "Ch 1 — Electric Charges and Fields", topics: [
+      t("Charging by friction and nature of charge (glass + silk, plastic + fur)", 7, "T + App"),
+      t("Conservation of charge during rubbing (electrons transferred, not created)", 7, "T"),
+      t("Basic properties of electric charge", 9, "T + N", [
+        s("Quantisation of charge: q = ±ne", 9, "T + N"),
+        s("Charge is conserved (isolated system)", 8, "T"),
+        s("Additivity of charge (algebraic sum)", 7, "T + N"),
+      ]),
+      t("Quantisation numericals: charges in 1 C, electrons in −16 µC", 8, "N"),
+      t("Coulomb's law: statement, formula, vector form, superposition", 10, "T + D + N"),
+      t("Coulomb-force numericals (two charged spheres in air)", 9, "N"),
+      t("Conceptual true/false: mass change, 2.5e, induction, medium effect", 7, "T"),
+      t("Electric field: definition, E = F/q, unit N/C or V/m", 9, "T + N"),
+      t("Electric field due to a point charge — derivation", 9, "D"),
+      t("Electric field lines", 8, "T + Diag", [
+        s("Properties: start at +, end at −, no closed loops, never intersect", 8, "T"),
+        s("Diagrams: single +, single −, two + charges, dipole", 8, "Diag"),
+      ]),
+      t("Electric flux: φ = ∫E·dS, unit Nm²/C", 8, "T + N"),
+      t("Electric dipole: definition, ±q separated by 2a", 8, "T + Diag"),
+      t("Electric dipole moment p = q·2a, unit C m", 8, "T + N"),
+      t("Polar vs non-polar molecules (CO₂, CH₄ vs H₂O)", 6, "T"),
+      t("Electric field of a dipole — axial line derivation", 9, "D + N"),
+      t("Electric field of a dipole — equatorial line derivation", 9, "D + N"),
+      t("Axial : equatorial field ratio = 2 : 1", 8, "T + N"),
+      t("Point-charge field numericals at points A, B, C", 8, "N + Diag"),
+      t("Gauss's theorem — proof for a point charge", 10, "D"),
+      t("Field due to uniformly charged infinitely long wire", 9, "D"),
+      t("Field due to uniformly charged infinite plane sheet", 9, "D"),
+      t("Field due to uniformly charged spherical shell", 9, "D + N", [
+        s("Outside the shell: E = σR²/ε₀r²", 8, "D"),
+        s("On the surface: E = σ/ε₀", 8, "D"),
+        s("Inside the shell: E = 0", 8, "T"),
+      ]),
+      t("Features of Gauss's law", 8, "T"),
+      t("Gaussian surface — meaning and choice", 7, "T"),
+      t("Electric-flux numericals", 8, "N", [
+        s("Flux through closed sphere enclosing q = q/ε₀", 8, "N"),
+        s("Charge at centre of cube: total flux", 8, "N"),
+        s("Flux through one face of a cube", 8, "N"),
+        s("Charge above centre of a square (1/6 of cube flux)", 8, "N + Diag"),
+        s("Closed surface enclosing a dipole: flux = 0", 7, "T + N"),
+      ]),
+      t("Two parallel plane sheets: fields in regions I, II, III", 8, "D + N + Diag"),
+    ]},
+    { name: "Ch 2 — Electrostatic Potential and Capacitance", topics: [
+      t("Electrostatic potential energy: definition, unit joule", 8, "T + D"),
+      t("Electrostatic potential: V = W/q₀, unit volt", 9, "T + D"),
+      t("Kinetic energy gained by 1 C through 1 V (KE = qV = 1 J)", 7, "N"),
+      t("Relation between electric field and potential (E = −dV/dr)", 9, "T + D"),
+      t("Potential difference between two points", 8, "T + D"),
+      t("Potential due to a point charge — derivation", 9, "D"),
+      t("Equipotential surfaces (perpendicular to field lines)", 8, "T + Diag"),
+      t("Potential energy of a system of charges", 8, "D + N"),
+      t("Capacitor and capacitance: C = Q/V, farad", 9, "T + N"),
+      t("Parallel-plate capacitor: C = Kε₀A/d", 9, "D + N"),
+      t("Energy stored in a capacitor: U = ½CV²", 8, "D + N"),
+      t("Capacitors in series and parallel", 9, "T + N"),
+      t("Dielectric insertion: capacitance increases by factor K", 8, "T + N"),
+    ]},
+  ]},
+
+  { name: "Unit II — Current Electricity", chapters: [
+    { name: "Ch 3 — Current Electricity", topics: [
+      t("Electric current: I = dQ/dt, ampere", 8, "T + N"),
+      t("Drift velocity and I = nAev_d", 9, "D + N"),
+      t("Ohm's law: V = IR", 9, "T + N"),
+      t("Resistance and resistivity: R = ρL/A", 9, "D + N"),
+      t("Temperature dependence of resistivity", 8, "T + N"),
+      t("Kirchhoff's laws", 10, "T + N + D", [
+        s("Junction rule (KCL): ΣI = 0 — conservation of charge", 9, "T + N"),
+        s("Loop rule (KVL): ΣV = 0 — conservation of energy", 9, "T + N"),
+      ]),
+      t("Resistors in series and parallel", 9, "T + N"),
+      t("EMF, terminal voltage, internal resistance: V = ε − Ir", 9, "T + N"),
+      t("Electrical power: P = VI = I²R = V²/R", 8, "T + N"),
+      t("Wheatstone bridge: balanced condition P/Q = R/S", 8, "T + N + Diag"),
+      t("Metre bridge: R/S = ℓ/(100 − ℓ)", 8, "N + App"),
+      t("Potentiometer: potential gradient, comparing EMFs, internal resistance", 7, "D + App"),
+      t("Common circuit-analysis mistakes and sign conventions", 7, "T"),
+    ]},
+  ]},
+
+  { name: "Unit III — Magnetic Effects and Magnetism", chapters: [
+    { name: "Ch 4 — Moving Charges and Magnetism", topics: [
+      t("Lorentz force: F = q(E + v × B)", 9, "T + D + N"),
+      t("Magnetic force on a moving charge (does no work)", 9, "T + N"),
+      t("Circular motion in a magnetic field: r = mv/qB, helix", 9, "D + N"),
+      t("Biot–Savart law", 10, "D"),
+      t("Magnetic field due to a long straight wire", 9, "D + N"),
+      t("Magnetic field at the centre of a circular loop", 9, "D + N"),
+      t("Magnetic field of a solenoid: B = μ₀nI", 9, "D + N"),
+      t("Magnetic field of a toroid", 7, "D + N"),
+      t("Ampere's circuital law", 10, "D"),
+      t("Force between two parallel current-carrying wires", 8, "D + N"),
+      t("Galvanometer to ammeter (shunt resistance)", 8, "D + N"),
+      t("Galvanometer to voltmeter (series resistance)", 8, "D + N"),
+    ]},
+    { name: "Ch 5 — Magnetism and Matter", topics: [
+      t("Magnetisation and magnetic susceptibility χm = M/H", 6, "T"),
+      t("Diamagnetic materials (weak, negative χm)", 6, "T"),
+      t("Paramagnetic materials + Curie's law χm = C/T", 6, "T"),
+      t("Ferromagnetic materials, domains, hysteresis", 6, "T"),
+      t("Earth's magnetic field", 5, "T + Diag", [
+        s("Magnetic declination", 5, "T"),
+        s("Magnetic dip / inclination", 5, "T"),
+        s("Horizontal and vertical components: H = B_E cosδ, V = B_E sinδ", 6, "T + N"),
+      ]),
+    ]},
+  ]},
+
+  { name: "Unit IV — EM Induction and Alternating Current", chapters: [
+    { name: "Ch 6 — Electromagnetic Induction", topics: [
+      t("Magnetic flux: Φ = BA cosθ, weber", 9, "T + N"),
+      t("Faraday's laws of EMI: ε = −N dΦ/dt", 10, "D + N"),
+      t("Lenz's law and conservation of energy", 9, "T + N"),
+      t("EMF of a rotating rectangular coil: ε = NBAω sin ωt", 9, "D"),
+      t("Self-inductance: ε = −L dI/dt, solenoid L = μ₀n²V", 8, "D + N"),
+      t("Mutual inductance: ε₂ = −M dI₁/dt", 8, "D + N"),
+      t("Energy stored in an inductor: U = ½LI²", 8, "D + N"),
+    ]},
+    { name: "Ch 7 — Alternating Current", topics: [
+      t("RMS values: V_rms = V₀/√2, I_rms = I₀/√2", 9, "T + N"),
+      t("Average AC power and power factor: P = V_rms I_rms cosφ", 9, "T + N"),
+      t("Reactance and impedance", 9, "T + N", [
+        s("Pure resistor: Z = R, phase 0°", 7, "T + N"),
+        s("Pure inductor: X_L = ωL, V leads I by 90°", 8, "T + N"),
+        s("Pure capacitor: X_C = 1/ωC, V lags I by 90°", 8, "T + N"),
+        s("Series RLC: Z = √(R² + (X_L − X_C)²), tanφ = (X_L − X_C)/R", 9, "D + N"),
+      ]),
+      t("Series RLC resonance: ω₀ = 1/√(LC)", 9, "T + N"),
+      t("Quality factor Q = ω₀L/R", 7, "T + N"),
+      t("Transformer: V_s/V_p = N_s/N_p = I_p/I_s, losses", 8, "T + N + App"),
+      t("Wattless current (pure L or C circuit)", 7, "T"),
+    ]},
+  ]},
+
+  { name: "Unit V — Electromagnetic Waves", chapters: [
+    { name: "Ch 8 — Electromagnetic Waves", topics: [
+      t("Maxwell's displacement current: I_d = ε₀ dΦ_E/dt", 7, "T + D"),
+      t("Modified Ampere–Maxwell law", 7, "D"),
+      t("Properties of EM waves (transverse, c = 1/√(μ₀ε₀), E₀/B₀ = c)", 8, "T + N"),
+      t("Intensity of an EM wave: I = ½cε₀E₀²", 6, "T + N"),
+      t("Electromagnetic spectrum: ranges, sources, uses", 7, "T + App"),
+    ]},
+  ]},
+
+  { name: "Unit VI — Optics", chapters: [
+    { name: "Ch 9 — Ray Optics and Optical Instruments", topics: [
+      t("Reflection at curved mirrors: 1/v + 1/u = 1/f, m = −v/u, sign convention", 9, "T + D + N"),
+      t("Refraction and Snell's law", 8, "T + N"),
+      t("Total internal reflection and critical angle", 8, "T + N + App"),
+      t("Thin lens formula and lens maker's equation", 9, "D + N"),
+      t("Power of a lens: P = 1/f, dioptre, lenses in contact", 8, "T + N"),
+      t("Optical instruments", 7, "T + D + N", [
+        s("Simple microscope: m = 1 + D/f", 6, "T + N"),
+        s("Compound microscope: m = m_o × m_e", 7, "T + N"),
+        s("Astronomical telescope: m = −f_o/f_e", 7, "T + N"),
+        s("Reflecting telescope (no chromatic aberration)", 6, "T"),
+      ]),
+    ]},
+    { name: "Ch 10 — Wave Optics", topics: [
+      t("Huygens' principle", 8, "T + D"),
+      t("Young's double-slit experiment (YDSE)", 10, "D + N + Diag", [
+        s("Fringe width β = λD/d", 10, "D + N"),
+        s("Position of bright fringes: y_n = nλD/d", 8, "N"),
+        s("Position of dark fringes: y_n = (2n − 1)λD/2d", 8, "N"),
+        s("Intensity distribution: I = 4I₀ cos²(δ/2)", 7, "T + N"),
+      ]),
+      t("Single-slit diffraction: central max width 2λD/a", 8, "D + N + Diag"),
+      t("Polarisation", 7, "T + Diag", [
+        s("Malus's law: I = I₀ cos²θ", 8, "T + N"),
+        s("Brewster's law: tanθ_B = n", 7, "T + N"),
+      ]),
+      t("YDSE vs single-slit diffraction — don't confuse them", 7, "T"),
+    ]},
+  ]},
+
+  { name: "Unit VII — Dual Nature of Radiation and Matter", chapters: [
+    { name: "Ch 11 — Dual Nature", topics: [
+      t("Photoelectric effect: experimental observations", 10, "T + D + N"),
+      t("Photon energy: E = hν", 9, "T + N"),
+      t("Work function and threshold frequency: ν₀ = φ₀/h", 9, "T + N"),
+      t("Einstein photoelectric equation: K_max = hν − φ₀ = eV₀", 10, "D + N"),
+      t("Stopping potential V₀", 9, "T + N"),
+      t("Classical wave theory vs photon model", 7, "T"),
+      t("de Broglie hypothesis: λ = h/p", 9, "T + D + N"),
+      t("de Broglie wavelength of an accelerated electron: λ = 1.227/√V nm", 8, "D + N"),
+      t("Davisson–Germer experiment (electron diffraction)", 7, "T + App"),
+      t("Why macroscopic objects show no wave nature", 6, "T"),
+    ]},
+  ]},
+
+  { name: "Unit VIII — Atoms and Nuclei", chapters: [
+    { name: "Ch 12 — Atoms", topics: [
+      t("Rutherford nuclear model (scattering experiment)", 8, "T + Diag"),
+      t("Bohr's postulates (quantised angular momentum)", 9, "T + D"),
+      t("Bohr radius: r_n = n²a₀, a₀ = 0.529 Å", 8, "D + N"),
+      t("Bohr energy levels: E_n = −13.6/n² eV", 9, "D + N"),
+      t("Hydrogen spectral series: Lyman, Balmer, Paschen…", 8, "T + N"),
+      t("Rydberg formula: 1/λ = R_H(1/n₁² − 1/n₂²)", 8, "D + N"),
+    ]},
+    { name: "Ch 13 — Nuclei", topics: [
+      t("Nuclear size and density: R = R₀A^(1/3)", 6, "T + N"),
+      t("Strong nuclear force (short range)", 6, "T"),
+      t("Mass defect and binding energy: E_B = Δm c²", 8, "D + N"),
+      t("Binding energy per nucleon curve (peak near Fe-56)", 8, "T + Diag"),
+      t("Radioactivity", 9, "T + N", [
+        s("Alpha decay: A − 4, Z − 2", 8, "T + N"),
+        s("Beta decay: Z + 1, A unchanged", 8, "T + N"),
+        s("Gamma decay: A and Z unchanged", 7, "T"),
+      ]),
+      t("Radioactive decay law: N = N₀ e^(−λt)", 9, "D + N"),
+      t("Half-life and activity: T½ = 0.693/λ, A = λN", 9, "T + N"),
+      t("Atomic mass unit conversion: 1 u = 931.5 MeV", 8, "N"),
+    ]},
+  ]},
+
+  { name: "Unit IX — Semiconductor Devices", chapters: [
+    { name: "Ch 14 — Semiconductor Electronics", topics: [
+      t("Energy bands: valence band, conduction band, band gap", 7, "T + Diag"),
+      t("Conductors vs semiconductors vs insulators", 7, "T"),
+      t("Intrinsic semiconductor: n = p = n_i", 7, "T + N"),
+      t("Doping: n-type, p-type, np = n_i²", 8, "T + N"),
+      t("p–n junction and depletion region", 9, "T + Diag"),
+      t("Forward and reverse bias of a diode", 9, "T + Diag"),
+      t("Rectifiers: half-wave and full-wave bridge", 8, "T + Diag + App"),
+      t("Zener diode and voltage regulator", 8, "T + App"),
+      t("BJT transistor: emitter, base, collector, CE configuration", 8, "T + Diag"),
+      t("Transistor current gain: β = I_C/I_B, α = I_C/I_E", 8, "T + N"),
+      t("Transistor as amplifier / switch, voltage gain", 8, "D + N"),
+      t("Logic gates: NOT, AND, OR, NAND, NOR + truth tables", 7, "T + Diag"),
+      t("Universal gates (NAND/NOR)", 7, "T"),
+      t("Optoelectronic devices: photodiode, LED, solar cell", 5, "T + App"),
+    ]},
+  ]},
+
+  { name: "Exam Strategy & Revision", chapters: [
+    { name: "Must-know derivations, formulas and traps", topics: [
+      t("Must-know 5-mark derivations (10-item list)", 10, "D"),
+      t("Formula quick-reference tables", 9, "Revision"),
+      t("High-yield exam tips", 8, "T + Strategy"),
+      t("Common mistakes to avoid", 8, "Strategy"),
+      t("Previous-year practice: 10 sets, March & Say 2021–2025 (5.pdf)", 10, "Practice"),
+    ]},
+  ]},
+];
+
+/* ============================================================
+   2. INDEXES
+   ============================================================ */
+const LEAVES = [];          // checkable items
+const PARENTS = [];         // topics with subtopics
+const PARENT_BY_ID = {};
+const CHAPTERS = [];
+
+DATA.forEach((unit, ui) => {
+  unit.chapters.forEach((ch, ci) => {
+    const chap = { ui, ci, leafIds: [] };
+    CHAPTERS.push(chap);
+    ch.topics.forEach((tp, ti) => {
+      const tid = "u" + ui + "c" + ci + "t" + ti;
+      if (tp.subs && tp.subs.length) {
+        const leafIds = [];
+        tp.subs.forEach((sp, si) => {
+          const lid = tid + "s" + si;
+          const leaf = { id: lid, name: sp.name, imp: sp.imp, type: sp.type, ui, ci, parentId: tid, parentName: tp.name };
+          LEAVES.push(leaf); leafIds.push(lid); chap.leafIds.push(lid);
+        });
+        const p = { id: tid, name: tp.name, imp: tp.imp, type: tp.type, ui, ci, leafIds };
+        PARENTS.push(p); PARENT_BY_ID[tid] = p;
+      } else {
+        const leaf = { id: tid, name: tp.name, imp: tp.imp, type: tp.type, ui, ci, parentId: null };
+        LEAVES.push(leaf); chap.leafIds.push(tid);
+      }
+    });
+  });
+});
+
+function isDeriv(type) {
+  return String(type).split("+").map(x => x.trim()).includes("D");
+}
+const TOTAL_LEAVES = LEAVES.length;
+
+/* ============================================================
+   3. STATE
+   ============================================================ */
+const KEY = "physics-quest-v1";
+let state = { done: {}, revised: {}, upvotes: {}, posts: null, ach: [], streak: { days: 0, last: null } };
+
+const SEED_POSTS = [
+  { flairKey: "motivation", author: "fluxcapacitor", when: "4h", up: 412, comments: 38,
+    title: "Day 12 of 90: finally finished all the Gauss's law derivations",
+    body: "Three surfaces, three derivations, one brain cell left. But E = λ/2πε₀r is now tattooed into my memory." },
+  { flairKey: "doubt", author: "gaussgoblin", when: "6h", up: 233, comments: 61,
+    title: "Why is E = 0 inside a charged spherical shell? (intuition, not math)",
+    body: "I get the Gaussian-surface argument, but I want the feel of it. Is it because charges on the far side pull exactly as much as the near side push?" },
+  { flairKey: "meme", author: "dipole_demon", when: "9h", up: 891, comments: 44,
+    title: "Me: I'll just revise one formula. Also me at 2am:",
+    body: "Deriving the axial field of a dipole for the 6th time because I forgot the 2 in 2p/r³." },
+  { flairKey: "resource", author: "apt_kozhikode", when: "1d", up: 507, comments: 27,
+    title: "The 5-mark derivation list is basically the whole game",
+    body: "Ten derivations cover a huge chunk of the paper. Write each from memory on blank paper, no notes. If you can do that, you're ahead of most of the room." },
+  { flairKey: "tips", author: "wavynature", when: "1d", up: 376, comments: 19,
+    title: "YDSE vs single-slit diffraction — stop mixing them up",
+    body: "YDSE: equal fringe widths, all bright fringes same intensity. Single slit: central maximum is twice as wide and far brighter. Draw both patterns side by side once and you'll never confuse them." },
+  { flairKey: "motivation", author: "nucleus_enjoyer", when: "2d", up: 655, comments: 52,
+    title: "Small ticks add up — proof inside this tracker",
+    body: "3–4 topics a day for a month. The bar barely moves daily, but look at it now. Momentum is real." },
+];
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state = Object.assign(state, parsed);
+    }
+  } catch (e) { /* ignore corrupt storage */ }
+  if (!state.done) state.done = {};
+  if (!state.revised) state.revised = {};
+  if (!state.upvotes) state.upvotes = {};
+  if (!Array.isArray(state.ach)) state.ach = [];
+  if (!state.streak) state.streak = { days: 0, last: null };
+  if (!Array.isArray(state.posts)) {
+    state.posts = SEED_POSTS.map((p, i) => Object.assign({ id: "seed" + i, mine: false }, p));
+    save();
+  }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ============================================================
+   4. XP / LEVELS
+   ============================================================ */
+const TITLES = ["Spark", "Charge Carrier", "Field Line", "Coulomb Cadet", "Flux Runner",
+  "Gauss Apprentice", "Dipole Duelist", "Circuit Tinkerer", "Current Rider", "Lorentzian",
+  "Ampere Adept", "Induction Initiate", "Photon Pilot", "Quantum Quasar", "Nucleus Navigator",
+  "Semiconductor Sage", "Physics Legend"];
+
+function xpForLevel(L) { return 50 * L * (L - 1); }
+
+function levelInfo(xp) {
+  let L = 1;
+  while (xp >= xpForLevel(L + 1)) L++;
+  const cur = xpForLevel(L), next = xpForLevel(L + 1);
+  return {
+    level: L,
+    title: TITLES[Math.min(L - 1, TITLES.length - 1)],
+    into: xp - cur,
+    need: next - cur,
+    barPct: Math.max(0, Math.min(100, ((xp - cur) / (next - cur)) * 100))
+  };
+}
+
+function computeStats() {
+  let xp = 0, doneCount = 0, revCount = 0, derivDone = 0;
+  const unitDone = DATA.map(() => 0), unitTotal = DATA.map(() => 0);
+
+  LEAVES.forEach(l => {
+    unitTotal[l.ui]++;
+    if (state.done[l.id]) {
+      xp += l.imp * 10;
+      doneCount++;
+      unitDone[l.ui]++;
+      if (isDeriv(l.type)) derivDone++;
+      if (state.revised[l.id]) { xp += 15; revCount++; }
+    }
+  });
+  PARENTS.forEach(p => {
+    if (p.leafIds.every(id => state.done[id])) xp += 40;
+  });
+
+  const info = levelInfo(xp);
+  return Object.assign({
+    xp, doneCount, revCount, derivDone,
+    total: TOTAL_LEAVES,
+    unitDone, unitTotal,
+    pct: TOTAL_LEAVES ? (doneCount / TOTAL_LEAVES) * 100 : 0
+  }, info);
+}
+
+/* ============================================================
+   5. ACHIEVEMENTS
+   ============================================================ */
+const ACHS = [
+  { id: "first", icon: "✦", name: "First Spark", desc: "Study your first topic", test: st => st.doneCount >= 1 },
+  { id: "deriv10", icon: "∫", name: "Derivation Rookie", desc: "Complete 10 derivation topics", test: st => st.derivDone >= 10 },
+  { id: "u1", icon: "⚡", name: "Electrostatics Cleared", desc: "Finish every topic in Unit I", test: st => st.unitTotal[0] > 0 && st.unitDone[0] === st.unitTotal[0] },
+  { id: "fifty", icon: "50", name: "Half-Century", desc: "Study 50 topics", test: st => st.doneCount >= 50 },
+  { id: "lvl5", icon: "★", name: "Rising Star", desc: "Reach level 5", test: st => st.level >= 5 },
+  { id: "rev25", icon: "🔁", name: "Recall Master", desc: "Revise 25 studied topics", test: st => st.revCount >= 25 },
+  { id: "post", icon: "💬", name: "Community Voice", desc: "Post on r/PhysicsGrind", test: () => state.posts.some(p => p.mine) },
+  { id: "all", icon: "🏆", name: "Physics Deity", desc: "Complete 100% of the syllabus", test: st => st.doneCount === st.total },
+];
+
+/* ============================================================
+   6. DOM REFS
+   ============================================================ */
+const tree = document.getElementById("tree");
+const nextUp = document.getElementById("nextUp");
+const search = document.getElementById("search");
+const onlyUnstudied = document.getElementById("onlyUnstudied");
+const xpFill = document.getElementById("xpFill");
+const lvlNum = document.getElementById("lvlNum");
+const lvlTitle = document.getElementById("lvlTitle");
+const xpText = document.getElementById("xpText");
+const overallText = document.getElementById("overallText");
+const statXP = document.getElementById("statXP");
+const statDone = document.getElementById("statDone");
+const statRev = document.getElementById("statRev");
+const statStreak = document.getElementById("statStreak");
+const toastWrap = document.getElementById("toastWrap");
+const confettiBox = document.getElementById("confetti");
+const revFill = document.getElementById("revFill");
+const revMeta = document.getElementById("revMeta");
+const recallBox = document.getElementById("recallBox");
+const revList = document.getElementById("revList");
+const feed = document.getElementById("feed");
+const badgeGrid = document.getElementById("badgeGrid");
+const badgeCount = document.getElementById("badgeCount");
+
+const openSet = new Set();
+let recallId = null;
+let lastLevel = 1;
+let audioOn = false;
+let actx = null;
+
+/* ============================================================
+   7. HELPERS
+   ============================================================ */
+function esc(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function toast(msg, kind) {
+  const el = document.createElement("div");
+  el.className = "toast " + (kind || "");
+  el.textContent = msg;
+  toastWrap.appendChild(el);
+  setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 420); }, 1700);
+}
+function confetti() {
+  const colors = ["#38e1ff", "#8b5cf6", "#ffcf5c", "#3ddc84", "#ff5c8a"];
+  for (let i = 0; i < 44; i++) {
+    const d = document.createElement("i");
+    d.style.left = Math.random() * 100 + "%";
+    d.style.background = colors[i % colors.length];
+    d.style.animationDelay = (Math.random() * 0.4).toFixed(2) + "s";
+    d.style.animationDuration = (1.4 + Math.random() * 1.3).toFixed(2) + "s";
+    d.style.setProperty("--r", Math.floor(Math.random() * 720) + "deg");
+    confettiBox.appendChild(d);
+    setTimeout(() => d.remove(), 3200);
+  }
+}
+function blip(freq) {
+  if (!audioOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = "triangle"; o.frequency.value = freq || 660;
+    g.gain.value = 0.045;
+    o.connect(g); g.connect(actx.destination);
+    o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.16);
+    o.stop(actx.currentTime + 0.18);
+  } catch (e) {}
+}
+function markActivity() {
+  const today = new Date().toISOString().slice(0, 10);
+  const st = state.streak || (state.streak = { days: 0, last: null });
+  if (st.last === today) return;
+  const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  st.days = (st.last === y) ? st.days + 1 : 1;
+  st.last = today;
+}
+
+/* ============================================================
+   8. TREE RENDER
+   ============================================================ */
+function tagsHTML(item) {
+  return '<span class="tags"><span class="tag imp i' + item.imp + '">' + item.imp + '/10</span>' +
+    '<span class="tag type">' + esc(item.type) + '</span></span>';
+}
+function leafRowHTML(id, item) {
+  return '<div class="leafrow" data-leafrow="' + id + '" id="row-' + id + '">' +
+    '<button class="box" data-leafbox="' + id + '" aria-pressed="false" aria-label="Mark as studied"></button>' +
+    '<span class="lname">' + esc(item.name) + '</span>' +
+    tagsHTML(item) +
+    '<span class="xpbadge">+' + (item.imp * 10) + '</span>' +
+    '</div>';
+}
+
+function renderTree() {
+  let html = "";
+  DATA.forEach((unit, ui) => {
+    html += '<section class="unit" id="unit-' + ui + '">' +
+      '<div class="unit-head"><h3>' + esc(unit.name) + '</h3>' +
+      '<div class="unit-progress"><span id="ucount-' + ui + '">0/0</span>' +
+      '<div class="minibar"><i id="ubar-' + ui + '"></i></div></div></div>';
+
+    unit.chapters.forEach((ch, ci) => {
+      html += '<div class="chapter" id="chap-' + ui + '-' + ci + '">' +
+        '<div class="chapter-head"><h4>' + esc(ch.name) + '</h4>' +
+        '<div class="cright"><span id="cprog-' + ui + '-' + ci + '">0/0</span>' +
+        '<div class="minibar" style="width:70px"><i id="cbar-' + ui + '-' + ci + '"></i></div></div></div>';
+
+      ch.topics.forEach((tp, ti) => {
+        const tid = "u" + ui + "c" + ci + "t" + ti;
+        if (tp.subs && tp.subs.length) {
+          html += '<div class="topic" id="topic-' + tid + '">' +
+            '<div class="topic-head" data-parenthand="' + tid + '">' +
+            '<button class="box" data-parentbox="' + tid + '" aria-pressed="false" aria-label="Toggle all subtopics"></button>' +
+            '<button class="chev" data-chev="' + tid + '" aria-label="Expand subtopics">▸</button>' +
+            '<span class="tname">' + esc(tp.name) + '</span>' +
+            '<span class="cnt" id="cnt-' + tid + '">0/' + tp.subs.length + '</span>' +
+            tagsHTML(tp) +
+            '</div>' +
+            '<div class="subs" id="subs-' + tid + '" hidden>';
+          tp.subs.forEach((sp, si) => {
+            html += leafRowHTML(tid + "s" + si, sp);
+          });
+          html += '</div></div>';
+        } else {
+          html += leafRowHTML(tid, tp);
+        }
+      });
+      html += '</div>';
+    });
+    html += '</section>';
+  });
+  tree.innerHTML = html;
+  applyFilter();
+}
+
+/* ============================================================
+   9. VISUAL REFRESH
+   ============================================================ */
+function refreshTreeVisuals(stats) {
+  // leaf boxes
+  document.querySelectorAll("[data-leafbox]").forEach(b => {
+    const on = !!state.done[b.dataset.leafbox];
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  // leaf rows
+  document.querySelectorAll("[data-leafrow]").forEach(r => {
+    r.classList.toggle("done", !!state.done[r.dataset.leafrow]);
+  });
+  // parents
+  PARENTS.forEach(p => {
+    const n = p.leafIds.filter(id => state.done[id]).length;
+    const box = document.querySelector('[data-parentbox="' + p.id + '"]');
+    if (box) {
+      box.classList.toggle("on", n === p.leafIds.length);
+      box.classList.toggle("part", n > 0 && n < p.leafIds.length);
+      box.setAttribute("aria-pressed", n === p.leafIds.length ? "true" : "false");
+    }
+    const cnt = document.getElementById("cnt-" + p.id);
+    if (cnt) cnt.textContent = n + "/" + p.leafIds.length;
+    const row = document.getElementById("topic-" + p.id);
+    if (row) row.classList.toggle("done", n === p.leafIds.length);
+  });
+  // unit bars
+  DATA.forEach((unit, ui) => {
+    const total = stats.unitTotal[ui], done = stats.unitDone[ui];
+    const uc = document.getElementById("ucount-" + ui);
+    const ub = document.getElementById("ubar-" + ui);
+    if (uc) uc.textContent = done + "/" + total;
+    if (ub) ub.style.width = (total ? (done / total) * 100 : 0) + "%";
+  });
+  // chapter bars
+  CHAPTERS.forEach(ch => {
+    const total = ch.leafIds.length;
+    const done = ch.leafIds.filter(id => state.done[id]).length;
+    const key = ch.ui + "-" + ch.ci;
+    const cp = document.getElementById("cprog-" + key);
+    const cb = document.getElementById("cbar-" + key);
+    if (cp) cp.textContent = done + "/" + total;
+    if (cb) cb.style.width = (total ? (done / total) * 100 : 0) + "%";
+  });
+}
+
+function updateHUD(stats) {
+  xpFill.style.width = stats.barPct + "%";
+  lvlNum.textContent = stats.level;
+  lvlTitle.textContent = stats.title;
+  xpText.textContent = stats.into.toLocaleString() + " / " + stats.need.toLocaleString() + " XP";
+  overallText.textContent = stats.pct.toFixed(0) + "% syllabus";
+  statXP.textContent = stats.xp.toLocaleString();
+  statDone.textContent = stats.doneCount;
+  statRev.textContent = stats.revCount;
+  statStreak.textContent = (state.streak && state.streak.days) || 0;
+
+  if (stats.level > lastLevel) {
+    confetti();
+    toast("⬆ LEVEL " + stats.level + " — " + stats.title, "gold");
+    blip(880);
+  }
+  lastLevel = stats.level;
+}
+
+function renderNextUp() {
+  const nxt = LEAVES.filter(l => !state.done[l.id]).sort((a, b) => b.imp - a.imp)[0];
+  if (!nxt) {
+    nextUp.innerHTML = '<span class="nu-label">ALL DONE</span><b>Syllabus 100% cleared. You are a Physics Deity. 🏆</b>';
+    return;
+  }
+  nextUp.innerHTML = '<span class="nu-label">NEXT UP</span><b>' + esc(nxt.name) + '</b>' +
+    tagsHTML(nxt) + '<button class="btn small" data-jump="' + nxt.id + '">Jump →</button>';
+}
+
+function renderBadges(stats) {
+  badgeCount.textContent = "— " + state.ach.length + "/" + ACHS.length + " unlocked";
+  badgeGrid.innerHTML = ACHS.map(a => {
+    const on = state.ach.includes(a.id);
+    return '<div class="badge' + (on ? " on" : "") + '">' +
+      '<div class="bicon">' + a.icon + '</div>' +
+      '<div><b>' + esc(a.name) + '</b><p>' + esc(a.desc) + '</p></div></div>';
+  }).join("");
+}
+
+function checkAchievements(stats) {
+  let got = false;
+  ACHS.forEach(a => {
+    if (!state.ach.includes(a.id) && a.test(stats)) {
+      state.ach.push(a.id);
+      got = true;
+      toast("🏅 " + a.name + " unlocked!", "gold");
+      confetti();
+      blip(990);
+    }
+  });
+  if (got) save();
+  renderBadges(stats);
+}
+
+/* ============================================================
+   10. MAIN REFRESH
+   ============================================================ */
+function refresh(deltaXP) {
+  const stats = computeStats();
+  updateHUD(stats);
+  refreshTreeVisuals(stats);
+  renderNextUp();
+  renderRevision();
+  checkAchievements(stats);
+  if (deltaXP) toast((deltaXP > 0 ? "+" : "") + deltaXP + " XP", "xp");
+}
+
+/* ============================================================
+   11. ACTIONS
+   ============================================================ */
+function toggleLeaf(id, on) {
+  const before = computeStats().xp;
+  if (on) {
+    state.done[id] = true;
+    markActivity();
+    blip(720);
+  } else {
+    delete state.done[id];
+    delete state.revised[id];
+    blip(360);
+  }
+  save();
+  refresh(computeStats().xp - before);
+}
+
+function toggleParent(pid) {
+  const p = PARENT_BY_ID[pid];
+  if (!p) return;
+  const allDone = p.leafIds.every(id => state.done[id]);
+  const before = computeStats().xp;
+  if (allDone) {
+    p.leafIds.forEach(id => { delete state.done[id]; delete state.revised[id]; });
+    blip(340);
+  } else {
+    p.leafIds.forEach(id => { state.done[id] = true; });
+    markActivity();
+    blip(780);
+  }
+  save();
+  refresh(computeStats().xp - before);
+}
+
+function toggleRevised(id, on) {
+  if (!state.done[id]) return;
+  const before = computeStats().xp;
+  if (on) { state.revised[id] = true; blip(820); }
+  else { delete state.revised[id]; blip(400); }
+  save();
+  refresh(computeStats().xp - before);
+}
+
+function toggleOpen(pid) {
+  const subs = document.getElementById("subs-" + pid);
+  const chev = document.querySelector('[data-chev="' + pid + '"]');
+  if (!subs) return;
+  const isOpen = !subs.hidden;
+  subs.hidden = isOpen;
+  if (chev) chev.classList.toggle("open", !isOpen);
+  if (isOpen) openSet.delete(pid); else openSet.add(pid);
+}
+
+function jumpTo(id) {
+  const leaf = LEAVES.find(l => l.id === id);
+  if (!leaf) return;
+  if (leaf.parentId) {
+    const subs = document.getElementById("subs-" + leaf.parentId);
+    const chev = document.querySelector('[data-chev="' + leaf.parentId + '"]');
+    if (subs && subs.hidden) {
+      subs.hidden = false;
+      if (chev) chev.classList.add("open");
+      openSet.add(leaf.parentId);
+    }
+  }
+  const row = document.getElementById("row-" + id);
+  if (!row) return;
+  row.classList.remove("hide");
+  row.scrollIntoView({ behavior: "smooth", block: "center" });
+  row.classList.add("flash");
+  setTimeout(() => row.classList.remove("flash"), 1400);
+}
+
+/* ============================================================
+   12. EVENT DELEGATION — TREE
+   ============================================================ */
+tree.addEventListener("click", e => {
+  const leafRow = e.target.closest("[data-leafrow]");
+  if (leafRow) {
+    const id = leafRow.dataset.leafrow;
+    toggleLeaf(id, !state.done[id]);
+    return;
+  }
+  const pbox = e.target.closest("[data-parentbox]");
+  if (pbox) { toggleParent(pbox.dataset.parentbox); return; }
+
+  const chev = e.target.closest("[data-chev]");
+  if (chev) { toggleOpen(chev.dataset.chev); return; }
+
+  const hand = e.target.closest("[data-parenthand]");
+  if (hand) { toggleOpen(hand.dataset.parenthand); }
+});
+
+nextUp.addEventListener("click", e => {
+  const b = e.target.closest("[data-jump]");
+  if (b) jumpTo(b.dataset.jump);
+});
+
+/* ============================================================
+   13. SEARCH / FILTER
+   ============================================================ */
+function applyFilter() {
+  const q = search.value.trim().toLowerCase();
+  const hideDone = onlyUnstudied.checked;
+
+  LEAVES.forEach(l => {
+    const row = document.getElementById("row-" + l.id);
+    if (!row) return;
+    const matches = !q || (l.name + " " + l.type + " " + (l.parentName || "")).toLowerCase().indexOf(q) !== -1;
+    const hide = (hideDone && state.done[l.id]) || !matches;
+    row.classList.toggle("hide", hide);
+    if (q && matches && l.parentId) {
+      const subs = document.getElementById("subs-" + l.parentId);
+      const chev = document.querySelector('[data-chev="' + l.parentId + '"]');
+      if (subs) { subs.hidden = false; if (chev) chev.classList.add("open"); }
+    }
+  });
+
+  // hide parents with no visible children
+  PARENTS.forEach(p => {
+    const el = document.getElementById("topic-" + p.id);
+    if (!el) return;
+    const anyVisible = p.leafIds.some(id => {
+      const r = document.getElementById("row-" + id);
+      return r && !r.classList.contains("hide");
+    });
+    el.classList.toggle("hide", !anyVisible);
+  });
+
+  // hide chapters / units with nothing visible
+  CHAPTERS.forEach(ch => {
+    const el = document.getElementById("chap-" + ch.ui + "-" + ch.ci);
+    if (!el) return;
+    el.classList.toggle("hide", el.querySelectorAll("[data-leafrow]:not(.hide)").length === 0);
+  });
+  DATA.forEach((u, ui) => {
+    const el = document.getElementById("unit-" + ui);
+    if (!el) return;
+    el.classList.toggle("hide", el.querySelectorAll("[data-leafrow]:not(.hide)").length === 0);
+  });
+}
+search.addEventListener("input", applyFilter);
+onlyUnstudied.addEventListener("change", applyFilter);
+
+/* ============================================================
+   14. REVISION PANEL
+   ============================================================ */
+function pickRecall() {
+  const done = LEAVES.filter(l => state.done[l.id]);
+  if (!done.length) { recallId = null; return; }
+  const fresh = done.filter(l => !state.revised[l.id]);
+  const pool = fresh.length ? fresh : done;
+  recallId = pool[Math.floor(Math.random() * pool.length)].id;
+}
+
+function renderRevision() {
+  const done = LEAVES.filter(l => state.done[l.id]);
+  const revised = done.filter(l => state.revised[l.id]);
+  revFill.style.width = (done.length ? (revised.length / done.length) * 100 : 0) + "%";
+  revMeta.textContent = revised.length + " / " + done.length + " revised" +
+    (done.length ? "  ·  " + Math.round((revised.length / done.length) * 100) + "%" : "");
+
+  // ---- recall card
+  if (!recallId || !state.done[recallId]) pickRecall();
+  if (!recallId) {
+    recallBox.innerHTML = '<div class="empty">Study a few topics first — then random cards from your syllabus will appear here.</div>';
+  } else {
+    const l = LEAVES.find(x => x.id === recallId);
+    const isRev = !!state.revised[l.id];
+    recallBox.innerHTML =
+      '<div class="recall">' +
+      '<div class="rlabel">RAPID RECALL</div>' +
+      '<div class="rname">' + esc(l.name) + '</div>' +
+      '<div class="rhint">' + tagsHTML(l) + '  ·  Explain it out loud: setup → formula → the “why”.</div>' +
+      '<div class="rowbtns">' +
+      '<button class="btn small" id="recallDone">' + (isRev ? "✓ Revised" : "I explained it ✓") + '</button>' +
+      '<button class="btn ghost small" id="recallNext">Another →</button>' +
+      '</div></div>';
+  }
+
+  // ---- list of studied topics grouped by unit
+  if (!done.length) {
+    revList.innerHTML = '<div class="empty">Nothing here yet — check off topics in the Study Tree and they will show up for revision.</div>';
+    return;
+  }
+  let html = "";
+  DATA.forEach((unit, ui) => {
+    const items = done.filter(l => l.ui === ui);
+    if (!items.length) return;
+    const r = items.filter(l => state.revised[l.id]).length;
+    html += '<div class="revunit">' + esc(unit.name) + ' — ' + r + "/" + items.length + ' revised</div>';
+    items.forEach(l => {
+      const on = !!state.revised[l.id];
+      html += '<div class="revitem' + (on ? " revd" : "") + '">' +
+        '<span class="rname2">' + esc(l.name) + '</span>' +
+        tagsHTML(l) +
+        '<button class="btn rev' + (on ? " on" : "") + '" data-rev="' + l.id + '">' +
+        (on ? "✓ revised" : "revise") + '</button></div>';
+    });
+  });
+  revList.innerHTML = html;
+}
+
+document.getElementById("tab-revision").addEventListener("click", e => {
+  const rb = e.target.closest("[data-rev]");
+  if (rb) {
+    const id = rb.dataset.rev;
+    toggleRevised(id, !state.revised[id]);
+    return;
+  }
+  if (e.target.closest("#recallDone")) {
+    if (recallId) toggleRevised(recallId, true);
+    pickRecall();
+    renderRevision();
+    return;
+  }
+  if (e.target.closest("#recallNext")) {
+    pickRecall();
+    renderRevision();
+  }
+});
+
+/* ============================================================
+   15. COMMUNITY FEED
+   ============================================================ */
+const FLAIR_LABEL = { motivation: "Motivation", doubt: "Doubt", tips: "Tips", meme: "Meme", resource: "Resource" };
+
+function renderFeed() {
+  feed.innerHTML = state.posts.map(p => {
+    const key = p.flairKey || "resource";
+    const label = FLAIR_LABEL[key] || "Post";
+    const voted = !!state.upvotes[p.id];
+    const up = (p.up || 0) + (voted ? 1 : 0);
+    return '<article class="post">' +
+      '<div class="votes">' +
+      '<button class="up' + (voted ? " on" : "") + '" data-up="' + p.id + '" aria-label="Upvote">▲</button>' +
+      '<span>' + up + '</span>' +
+      '</div>' +
+      '<div class="post-body">' +
+      '<div class="post-meta"><span class="flair f-' + key + '">' + label + '</span>' +
+      '<span>u/' + esc(p.mine ? "you" : (p.author || "anonymous")) + '</span> · ' + esc(p.when || "now") + '</div>' +
+      '<h4>' + esc(p.title) + '</h4>' +
+      '<p>' + esc(p.body) + '</p>' +
+      '<div class="post-foot">💬 ' + (p.comments || 0) + ' comments' + (up > 500 ? ' · 🔥 trending' : '') + '</div>' +
+      '</div></article>';
+  }).join("");
+}
+
+feed.addEventListener("click", e => {
+  const up = e.target.closest("[data-up]");
+  if (!up) return;
+  const id = up.dataset.up;
+  if (state.upvotes[id]) delete state.upvotes[id];
+  else state.upvotes[id] = true;
+  save();
+  renderFeed();
+});
+
+document.getElementById("postBtn").addEventListener("click", () => {
+  const title = document.getElementById("postTitle").value.trim();
+  const body = document.getElementById("postBody").value.trim();
+  const flairKey = document.getElementById("flairSel").value;
+  if (!title) { toast("Give your post a title first"); return; }
+  state.posts.unshift({
+    id: "p" + Date.now(),
+    flairKey, title, body: body || "(no text)",
+    up: 1, comments: 0, when: "just now", mine: true, author: "you"
+  });
+  save();
+  document.getElementById("postTitle").value = "";
+  document.getElementById("postBody").value = "";
+  renderFeed();
+  toast("Posted to r/PhysicsGrind");
+  refresh(0);
+});
+
+/* ============================================================
+   16. TABS
+   ============================================================ */
+document.querySelectorAll(".tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tabpanel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    const panel = document.getElementById("tab-" + btn.dataset.tab);
+    if (panel) panel.classList.add("active");
+    if (btn.dataset.tab === "revision") renderRevision();
+    if (btn.dataset.tab === "community") renderFeed();
+  });
+});
+
+/* ============================================================
+   17. SOUND / RESET
+   ============================================================ */
+const soundBtn = document.getElementById("soundBtn");
+soundBtn.addEventListener("click", () => {
+  audioOn = !audioOn;
+  soundBtn.textContent = audioOn ? "🔊 Sound on" : "🔇 Sound off";
+  if (audioOn) blip(660);
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("Reset all progress, revisions, achievements and posts? This cannot be undone.")) return;
+  localStorage.removeItem(KEY);
+  location.reload();
+});
+
+/* ============================================================
+   18. BOOT
+   ============================================================ */
+load();
+renderTree();
+renderFeed();
+lastLevel = computeStats().level;
+refresh(0);
+pickRecall();
+renderRevision();
+</script>
+</body>
+</html>

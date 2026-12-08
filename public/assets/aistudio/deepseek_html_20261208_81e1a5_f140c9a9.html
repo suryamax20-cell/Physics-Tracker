@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Class 12 Physics — Complete Study Guide</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, "Times New Roman", serif; font-size: 10.5pt; line-height: 1.55; color: #1a1a1a; max-width: 190mm; margin: 0 auto; padding: 10mm; background: #fff; }
+  h1 { font-size: 22pt; text-align: center; margin: 0 0 4pt; color: #0b3d6b; }
+  .subtitle { text-align: center; font-style: italic; color: #555; margin-bottom: 18pt; font-size: 11pt; }
+  h2 { font-size: 15pt; color: #0b3d6b; border-bottom: 2.5px solid #0b3d6b; padding-bottom: 3pt; margin-top: 26pt; page-break-after: avoid; }
+  h3 { font-size: 12pt; color: #14508c; margin-top: 16pt; margin-bottom: 6pt; page-break-after: avoid; }
+  h4 { font-size: 10.5pt; color: #333; margin: 12pt 0 4pt; font-style: italic; page-break-after: avoid; }
+  p { margin: 5pt 0; text-align: justify; }
+  ul, ol { margin: 5pt 0; padding-left: 20pt; }
+  li { margin: 2.5pt 0; }
+  table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 9.5pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #b8c4d4; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #e4ecf5; color: #0b3d6b; font-weight: bold; }
+  tr:nth-child(even) td { background: #f7fafd; }
+  .formula { background: #f3f7fb; border-left: 3.5px solid #2c6cad; padding: 6pt 10pt; margin: 8pt 0; font-family: "Cambria Math", "Times New Roman", serif; font-size: 11pt; text-align: center; page-break-inside: avoid; }
+  .formula-inline { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; }
+  .tip { background: #fff8e6; border-left: 3.5px solid #d4a017; padding: 7pt 10pt; margin: 10pt 0; font-size: 9.8pt; page-break-inside: avoid; }
+  .tip strong { color: #8a6508; }
+  .warn { background: #fdecec; border-left: 3.5px solid #c0392b; padding: 7pt 10pt; margin: 10pt 0; font-size: 9.8pt; page-break-inside: avoid; }
+  .warn strong { color: #922b21; }
+  .depth { background: #eef7ee; border: 1px solid #a8cfa8; border-radius: 4px; padding: 7pt 10pt; margin: 10pt 0; font-size: 9.8pt; page-break-inside: avoid; }
+  .depth strong { color: #27632a; }
+  .img-placeholder { border: 1.5px dashed #9bb0c4; background: #f6f9fc; color: #6a8199; text-align: center; padding: 18pt 10pt; margin: 8pt 0; font-style: italic; font-size: 9.3pt; border-radius: 4px; }
+  .caption { font-size: 9pt; color: #555; text-align: center; font-style: italic; margin: 2pt 0 10pt; }
+  .unit-marks { display: inline-block; background: #0b3d6b; color: #fff; font-size: 9.5pt; padding: 1.5pt 8pt; border-radius: 10px; margin-left: 6pt; vertical-align: middle; font-weight: normal; }
+  .pagebreak { page-break-before: always; }
+  .toc { background: #f7fafd; border: 1px solid #d0dbe6; padding: 10pt 16pt; margin: 12pt 0 20pt; border-radius: 5px; }
+  .toc h3 { margin-top: 0; }
+  .toc ul { list-style: none; padding-left: 0; }
+  .toc li { margin: 3pt 0; font-size: 10pt; }
+  .toc .marks { color: #666; font-size: 9pt; }
+  .note { font-size: 9.3pt; color: #666; font-style: italic; }
+  .avoid-break { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<h1>Class 12 Physics — Complete Study Guide</h1>
+<p class="subtitle">Unit-wise Concepts, Formulas, Derivations &amp; Exam Strategy</p>
+
+<div class="toc">
+<h3>Contents</h3>
+<ul>
+<li>Unit I — Electrostatics <span class="marks">(16 marks)</span></li>
+<li>Unit II — Current Electricity <span class="marks">(17 marks)</span></li>
+<li>Unit III — Magnetic Effects &amp; Magnetism <span class="marks">(17 marks)</span></li>
+<li>Unit IV — EM Induction &amp; AC <span class="marks">(~8 marks)</span></li>
+<li>Unit V — EM Waves <span class="marks">(~4 marks)</span></li>
+<li>Unit VI — Optics <span class="marks">(~14 marks)</span></li>
+<li>Unit VII — Dual Nature of Radiation <span class="marks">(12 marks)</span></li>
+<li>Unit VIII — Atoms &amp; Nuclei <span class="marks">(~6 marks)</span></li>
+<li>Unit IX — Electronic Devices <span class="marks">(7 marks)</span></li>
+<li>Exam Strategy, Must-Know Derivations &amp; Formula Quick-Reference</li>
+</ul>
+</div>
+
+<h2>How to Use This Guide</h2>
+<p>Each section below covers one unit. Read the conceptual explanation first, then study the formulas, then try the example problems mentally before looking at the answers. Use the green "deeper dive" boxes when you feel ready. Bookmark the formula tables for last-minute revision.</p>
+
+<h2>Unit I: Electrostatics — Electric Charges, Fields &amp; Potential <span class="unit-marks">16 marks</span></h2>
+<p>Electrostatics is the study of charges at rest. Everything starts with a simple observation: rub a plastic ruler on your hair and it attracts tiny bits of paper. That invisible force is the electric force, and it is one of the four fundamental forces of nature. Unit I (Chapters 1 &amp; 2) carries 16 marks — the highest single-unit weightage — so understanding it deeply pays off enormously.</p>
+
+<h3>Chapter 1 — Electric Charges and Fields</h3>
+<p>All matter is made of atoms containing protons (+) and electrons (−). When a body has unequal numbers of protons and electrons it becomes charged. The SI unit of charge is the Coulomb (C). The fundamental charge (charge on one proton or electron) is <span class="formula-inline">e = 1.6 × 10<sup>−19</sup> C</span>. Charge is always quantised (<span class="formula-inline">q = ne</span>, where <span class="formula-inline">n</span> is an integer) and conserved (total charge of an isolated system never changes).</p>
+
+<h4>Coulomb's Law</h4>
+<p>The force between two point charges <span class="formula-inline">q<sub>1</sub></span> and <span class="formula-inline">q<sub>2</sub></span> separated by distance <span class="formula-inline">r</span> in a medium of permittivity <span class="formula-inline">ε</span> is:</p>
+<div class="formula">F = k · q<sub>1</sub>q<sub>2</sub> / r<sup>2</sup> = (1 / 4πε<sub>0</sub>) · q<sub>1</sub>q<sub>2</sub> / r<sup>2</sup></div>
+<p>where <span class="formula-inline">k = 9 × 10<sup>9</sup> N m<sup>2</sup> C<sup>−2</sup></span> and <span class="formula-inline">ε<sub>0</sub> = 8.85 × 10<sup>−12</sup> C<sup>2</sup> N<sup>−1</sup> m<sup>−2</sup></span> is the permittivity of free space. The force is along the line joining the charges: attractive for unlike charges, repulsive for like charges. For a system of multiple charges, use the superposition principle: the total force on any charge is the vector sum of forces due to all other individual charges.</p>
+
+<h4>Electric Field</h4>
+<p>The electric field <span class="formula-inline">E→</span> at a point is the force per unit positive test charge placed at that point:</p>
+<div class="formula">E→ = F→ / q<sub>0</sub> = (1 / 4πε<sub>0</sub>) · (q / r<sup>2</sup>) · r̂</div>
+<p>SI unit: N C<sup>−1</sup> (or V m<sup>−1</sup>). Electric field lines start on positive charges and end on negative charges; they never cross each other. For a dipole (two equal and opposite charges ±q separated by distance 2a), the field on the axial line is <span class="formula-inline">E<sub>axial</sub> = 2kp / r<sup>3</sup></span> and on the equatorial line is <span class="formula-inline">E<sub>equatorial</sub> = kp / r<sup>3</sup></span>, where <span class="formula-inline">p = q · 2a</span> is the dipole moment.</p>
+
+<div class="img-placeholder">[ Diagram: Electric field lines of a dipole — lines emerge from + and converge into − ]</div>
+<p class="caption">Electric field lines of a dipole. Lines emerge from the positive charge and converge into the negative charge, showing the characteristic dipole pattern.</p>
+
+<h4>Gauss's Law</h4>
+<p>Gauss's Law is a powerful tool for calculating electric fields of highly symmetric charge distributions. It states that the total electric flux through any closed surface (Gaussian surface) equals the enclosed charge divided by <span class="formula-inline">ε<sub>0</sub></span>:</p>
+<div class="formula">∮ E→ · dA→ = Q<sub>enc</sub> / ε<sub>0</sub></div>
+
+<table>
+<tr><th>Charge Distribution</th><th>Gaussian Surface</th><th>Electric Field</th></tr>
+<tr><td>Infinite line charge (λ C/m)</td><td>Coaxial cylinder of radius r</td><td>E = λ / (2πε<sub>0</sub>r)</td></tr>
+<tr><td>Infinite plane sheet (σ C/m²)</td><td>Pillbox / cylinder</td><td>E = σ / (2ε<sub>0</sub>)</td></tr>
+<tr><td>Thin spherical shell (Q), outside (r &gt; R)</td><td>Concentric sphere</td><td>E = Q / (4πε<sub>0</sub>r²)</td></tr>
+<tr><td>Thin spherical shell (Q), inside (r &lt; R)</td><td>Concentric sphere</td><td>E = 0</td></tr>
+</table>
+
+<h3>Chapter 2 — Electrostatic Potential and Capacitance</h3>
+<p>The electric potential <span class="formula-inline">V</span> at a point is the work done per unit positive charge in bringing a test charge from infinity to that point:</p>
+<div class="formula">V = W / q<sub>0</sub> = (1 / 4πε<sub>0</sub>) · (q / r)</div>
+<p>SI unit: Volt (V = J C<sup>−1</sup>). Potential is a scalar quantity. The potential difference <span class="formula-inline">V<sub>AB</sub> = V<sub>A</sub> − V<sub>B</sub></span> is the work done per unit charge in moving from B to A. The relationship between field and potential is <span class="formula-inline">E = −dV/dr</span> — the field points from high to low potential.</p>
+<p>A capacitor stores electric charge. The capacitance <span class="formula-inline">C</span> is defined as <span class="formula-inline">C = Q/V</span>, measured in Farads (F). For a parallel-plate capacitor with plate area <span class="formula-inline">A</span>, separation <span class="formula-inline">d</span>, and dielectric constant <span class="formula-inline">K</span>:</p>
+<div class="formula">C = Kε<sub>0</sub>A / d</div>
+<p>Energy stored in a capacitor: <span class="formula-inline">U = ½CV<sup>2</sup> = Q<sup>2</sup>/2C = ½QV</span>. When capacitors are combined in series: <span class="formula-inline">1/C<sub>s</sub> = 1/C<sub>1</sub> + 1/C<sub>2</sub> + …</span> and in parallel: <span class="formula-inline">C<sub>p</sub> = C<sub>1</sub> + C<sub>2</sub> + …</span></p>
+
+<div class="tip">
+<strong>High-Yield Exam Tips for Unit I</strong>
+<ol>
+<li>Always draw a diagram for Coulomb's Law problems to identify force directions.</li>
+<li>Remember: E = 0 inside a conductor and inside a charged hollow sphere.</li>
+<li>Insertion of a dielectric increases capacitance by factor K.</li>
+<li>Equipotential surfaces are always perpendicular to field lines.</li>
+<li>For capacitors: series decreases C, parallel increases C.</li>
+</ol>
+</div>
+
+<div class="depth">
+<strong>Deeper dive — Potential Energy of a System of Charges</strong>
+<p>Bringing q<sub>1</sub> and q<sub>2</sub> from infinity to separation r<sub>12</sub> requires work W<sub>12</sub> = k q<sub>1</sub>q<sub>2</sub>/r<sub>12</sub>. For three charges:</p>
+<div class="formula">U = k ( q<sub>1</sub>q<sub>2</sub>/r<sub>12</sub> + q<sub>2</sub>q<sub>3</sub>/r<sub>23</sub> + q<sub>1</sub>q<sub>3</sub>/r<sub>13</sub> )</div>
+<p>In general, for N charges: <span class="formula-inline">U = ½ Σ<sub>i≠j</sub> k q<sub>i</sub>q<sub>j</sub> / r<sub>ij</sub></span>.</p>
+</div>
+
+<h2>Unit II: Current Electricity — Circuits, Resistance &amp; Kirchhoff's Laws <span class="unit-marks">17 marks</span></h2>
+<p>When charges move in an ordered fashion through a conductor, we have electric current. Current electricity (Chapter 3) explains how circuits work, why some materials resist current flow more than others, and the rules that let us analyse any circuit no matter how complex. This unit carries significant exam weight and produces a large number of numerical problems.</p>
+
+<h3>Electric Current and Drift Velocity</h3>
+<p>Electric current is the rate of flow of charge: <span class="formula-inline">I = dQ/dt</span>, measured in Amperes (A). In metallic conductors, current flows due to the drift of free electrons opposite to the applied electric field. The drift velocity <span class="formula-inline">v<sub>d</sub></span> is tiny — typically ∼10<sup>−4</sup> m/s — yet the electric signal propagates at nearly the speed of light because the field is established throughout the wire almost instantaneously.</p>
+<div class="formula">I = nAev<sub>d</sub></div>
+<p>where n is the number density of free electrons, A is cross-sectional area, e is electron charge, and v<sub>d</sub> is drift velocity.</p>
+
+<h3>Ohm's Law and Resistance</h3>
+<p>For ohmic conductors, the current through a conductor is directly proportional to the potential difference across it at constant temperature: <span class="formula-inline">V = IR</span>. The resistance R depends on geometry and material:</p>
+<div class="formula">R = ρL / A</div>
+<p>where ρ (resistivity) is a material property, L is length, and A is cross-sectional area. Resistivity varies with temperature: <span class="formula-inline">ρ<sub>T</sub> = ρ<sub>0</sub>[1 + α(T − T<sub>0</sub>)]</span>, where α is the temperature coefficient of resistance. For metals, α &gt; 0 (resistance increases with temperature); for semiconductors and insulators, α &lt; 0.</p>
+
+<div class="img-placeholder">[ Diagram: Simple Ohm's Law circuit — battery, resistor, labels V, I, R ]</div>
+<p class="caption">A basic Ohm's Law circuit: a voltage source V drives current I through resistance R. V = IR is the cornerstone of circuit analysis.</p>
+
+<h3>Kirchhoff's Laws</h3>
+<p>Kirchhoff's laws are essential for analysing multi-loop circuits:</p>
+<ul>
+<li><strong>KCL (Junction Rule):</strong> The algebraic sum of all currents at a junction is zero: ΣI = 0. This is a statement of conservation of charge — charge cannot accumulate at a node.</li>
+<li><strong>KVL (Loop Rule):</strong> The algebraic sum of potential differences around any closed loop is zero: ΣV = 0. This reflects conservation of energy — a charge returning to its starting point has the same potential energy.</li>
+</ul>
+
+<h3>Key Circuit Elements &amp; Formulas</h3>
+<table>
+<tr><th>Concept</th><th>Formula</th><th>Notes</th></tr>
+<tr><td>Resistors in series</td><td>R<sub>s</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></td><td>Same current through each; voltages add</td></tr>
+<tr><td>Resistors in parallel</td><td>1/R<sub>p</sub> = 1/R<sub>1</sub> + 1/R<sub>2</sub></td><td>Same voltage across each; currents add</td></tr>
+<tr><td>EMF &amp; terminal voltage</td><td>V = ε − Ir</td><td>r = internal resistance of cell</td></tr>
+<tr><td>Power dissipated</td><td>P = VI = I²R = V²/R</td><td>Unit: Watt (W)</td></tr>
+<tr><td>Wheatstone bridge (balanced)</td><td>P/Q = R/S</td><td>No current through galvanometer</td></tr>
+<tr><td>Metre bridge (slide wire)</td><td>R/S = ℓ/(100 − ℓ)</td><td>ℓ = balance length from left</td></tr>
+</table>
+
+<div class="warn">
+<strong>Common Mistakes in Current Electricity</strong>
+<ol>
+<li>When applying KVL, be careful with sign conventions: potential increases going through a battery from − to + and decreases going through a resistor in the direction of current.</li>
+<li>The terminal voltage of a battery equals EMF only when no current flows (open circuit). Under load, V &lt; ε.</li>
+<li>In the metre bridge experiment, the unknown resistance S must be placed in the right gap and known R in the left gap — swapping them doesn't invalidate the result mathematically, but know your setup for the viva.</li>
+</ol>
+</div>
+
+<div class="depth">
+<strong>Deeper dive — Potentiometer: Principle and Applications</strong>
+<p>The potential gradient along a uniform wire is <span class="formula-inline">k = V/L</span>. Comparing EMFs: <span class="formula-inline">ε<sub>1</sub>/ε<sub>2</sub> = ℓ<sub>1</sub>/ℓ<sub>2</sub></span>. Measuring internal resistance: <span class="formula-inline">r = R(ℓ<sub>1</sub> − ℓ<sub>2</sub>)/ℓ<sub>2</sub></span>.</p>
+</div>
+
+<h2>Unit III: Magnetic Effects of Current and Magnetism <span class="unit-marks">17 marks</span></h2>
+<p>Moving charges create magnetic fields, and magnetic fields exert forces on moving charges. This elegant symmetry — charge creates field, field acts on charge — underpins the entire technology of electric motors, generators, transformers, and MRI machines. Unit III (Chapters 4 &amp; 5) is high-weightage and rich in derivations.</p>
+
+<h3>Chapter 4 — Moving Charges and Magnetism</h3>
+<p>The Lorentz Force is the total force on a charged particle in combined electric and magnetic fields:</p>
+<div class="formula">F→ = q(E→ + v→ × B→)</div>
+<p>The magnetic force <span class="formula-inline">F→<sub>B</sub> = qv→ × B→</span> is always perpendicular to both v→ and B→ — it does no work and cannot change the particle's speed, only its direction. A charged particle in a uniform magnetic field moves in a circle (or helix if it has a component along B→). The radius of this circular path is:</p>
+<div class="formula">r = mv / qB</div>
+
+<h4>Biot–Savart Law</h4>
+<p>The Biot–Savart Law gives the magnetic field dB→ due to a small current element Idℓ→:</p>
+<div class="formula">dB→ = (μ<sub>0</sub> / 4π) · (I dℓ→ × r̂) / r²</div>
+<p>where <span class="formula-inline">μ<sub>0</sub> = 4π × 10<sup>−7</sup> T m A<sup>−1</sup></span> is the permeability of free space. Important results derived using Biot–Savart:</p>
+<table>
+<tr><th>Configuration</th><th>Magnetic Field</th><th>Location</th></tr>
+<tr><td>Long straight wire carrying I</td><td>B = μ<sub>0</sub>I / (2πr)</td><td>At perpendicular distance r</td></tr>
+<tr><td>Circular loop of radius R, current I</td><td>B = μ<sub>0</sub>I / (2R)</td><td>At centre of loop</td></tr>
+<tr><td>Solenoid (n turns/m, current I)</td><td>B = μ<sub>0</sub>nI</td><td>Inside (uniform field)</td></tr>
+<tr><td>Toroid (N turns, current I, radius r)</td><td>B = μ<sub>0</sub>NI / (2πr)</td><td>Inside the toroid</td></tr>
+</table>
+
+<h4>Ampere's Circuital Law</h4>
+<p>Ampere's Law is the magnetic analogue of Gauss's Law. For a closed path (Amperian loop) enclosing total current I<sub>enc</sub>:</p>
+<div class="formula">∮ B→ · dℓ→ = μ<sub>0</sub>I<sub>enc</sub></div>
+<p>This law is most useful for highly symmetric current distributions (infinite straight wire, solenoid, toroid). The force per unit length between two parallel wires carrying currents I<sub>1</sub> and I<sub>2</sub> separated by distance d is:</p>
+<div class="formula">F/L = μ<sub>0</sub>I<sub>1</sub>I<sub>2</sub> / (2πd)</div>
+<p>Currents in the same direction attract; currents in opposite directions repel. This is the basis for the SI definition of the Ampere.</p>
+
+<h4>Galvanometer, Ammeter, and Voltmeter</h4>
+<p>A galvanometer detects small currents. To convert it into an ammeter (low resistance, in series with circuit), a shunt S is connected in parallel: <span class="formula-inline">S = I<sub>g</sub>G / (I − I<sub>g</sub>)</span>. To convert it into a voltmeter (high resistance, in parallel with circuit), a high resistance R is connected in series: <span class="formula-inline">R = V/I<sub>g</sub> − G</span>, where G is the galvanometer resistance and I<sub>g</sub> is its full-scale deflection current.</p>
+
+<h3>Chapter 5 — Magnetism and Matter</h3>
+<p>Materials respond to magnetic fields differently. The magnetisation M is the magnetic dipole moment per unit volume. The magnetic susceptibility <span class="formula-inline">χ<sub>m</sub> = M/H</span> classifies materials:</p>
+<ul>
+<li><strong>Diamagnetic</strong> (χ<sub>m</sub> small and negative): Weakly repelled by magnets; examples: bismuth, copper, water. No permanent dipoles.</li>
+<li><strong>Paramagnetic</strong> (χ<sub>m</sub> small and positive): Weakly attracted; examples: aluminium, platinum. Random atomic dipoles align slightly with external field. Obeys Curie's Law: <span class="formula-inline">χ<sub>m</sub> = C/T</span>.</li>
+<li><strong>Ferromagnetic</strong> (χ<sub>m</sub> large and positive): Strongly attracted; examples: iron, cobalt, nickel. Permanent domains; shows hysteresis.</li>
+</ul>
+
+<h4>Earth's Magnetic Field</h4>
+<p>Earth behaves as a giant bar magnet with its magnetic south pole near the geographic north pole (that's why a compass needle's north pole points geographically north). Key terms: (1) <strong>Magnetic Declination</strong> — angle between geographic north and magnetic north. (2) <strong>Magnetic Dip (Inclination)</strong> — angle that Earth's field makes with the horizontal at a location. (3) Horizontal Component <span class="formula-inline">H = B<sub>E</sub>cosδ</span> and Vertical Component <span class="formula-inline">V = B<sub>E</sub>sinδ</span>, where δ is the angle of dip.</p>
+
+<h2>Unit IV: Electromagnetic Induction and Alternating Current <span class="unit-marks">~8 marks</span></h2>
+<p>In 1831, Michael Faraday discovered that a changing magnetic field creates an electric field — electromagnetic induction. This single discovery is responsible for every electric generator, transformer, and inductor on Earth. Chapter 6 (EMI) and Chapter 7 (AC) together form the engine of modern power systems.</p>
+
+<h3>Chapter 6 — Electromagnetic Induction</h3>
+<p>Magnetic flux through a surface is <span class="formula-inline">Φ = ∫B→ · dA→ = BAcosθ</span>, measured in Weber (Wb). <strong>Faraday's First Law:</strong> An EMF is induced in a coil whenever the magnetic flux through it changes. <strong>Faraday's Second Law:</strong> The magnitude of the induced EMF equals the rate of change of flux:</p>
+<div class="formula">ε = −N dΦ/dt</div>
+<p>The negative sign embodies <strong>Lenz's Law</strong>: the induced current always opposes the change that caused it (a consequence of energy conservation). For a rectangular coil of N turns, area A, rotating at angular velocity ω in field B: <span class="formula-inline">ε = NBAω sin(ωt) = ε<sub>0</sub>sin(ωt)</span>.</p>
+<p><strong>Self-Inductance (L):</strong> A coil opposes changes in its own current. <span class="formula-inline">ε = −L dI/dt</span>. For a solenoid: <span class="formula-inline">L = μ<sub>0</sub>n²V</span> (V = volume). <strong>Mutual Inductance (M):</strong> Two coils coupled so that changing current in coil 1 induces EMF in coil 2: <span class="formula-inline">ε<sub>2</sub> = −M dI<sub>1</sub>/dt</span>. The energy stored in an inductor is:</p>
+<div class="formula">U = ½LI²</div>
+
+<h3>Chapter 7 — Alternating Current</h3>
+<p>AC voltage and current vary sinusoidally with time. The RMS (root mean square) values are what we use for power calculations: <span class="formula-inline">V<sub>rms</sub> = V<sub>0</sub>/√2</span> and <span class="formula-inline">I<sub>rms</sub> = I<sub>0</sub>/√2</span>. The average power in an AC circuit is <span class="formula-inline">P = V<sub>rms</sub>I<sub>rms</sub>cosφ</span>, where φ is the phase angle between voltage and current and cosφ is the power factor.</p>
+<table>
+<tr><th>Circuit Element</th><th>Reactance / Impedance</th><th>Phase (V leads I by)</th></tr>
+<tr><td>Pure Resistor (R)</td><td>Z = R</td><td>0° (in phase)</td></tr>
+<tr><td>Pure Inductor (L)</td><td>X<sub>L</sub> = ωL = 2πfL</td><td>+90°</td></tr>
+<tr><td>Pure Capacitor (C)</td><td>X<sub>C</sub> = 1/(ωC)</td><td>−90°</td></tr>
+<tr><td>Series RLC</td><td>Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)</td><td>tanφ = (X<sub>L</sub> − X<sub>C</sub>)/R</td></tr>
+</table>
+<p><strong>Resonance</strong> in a series RLC circuit occurs when <span class="formula-inline">X<sub>L</sub> = X<sub>C</sub></span>, i.e., <span class="formula-inline">ω<sub>0</sub> = 1/√(LC)</span>. At resonance, impedance is minimum (Z = R), current is maximum, and power factor equals 1. The quality factor <span class="formula-inline">Q = ω<sub>0</sub>L/R</span> measures sharpness of resonance.</p>
+
+<div class="img-placeholder">[ Diagram: Series RLC circuit — R, L, C in series with an AC source ]</div>
+<p class="caption">A series RLC circuit. At resonance the inductive and capacitive reactances cancel, giving minimum impedance and maximum current.</p>
+
+<p>A <strong>transformer</strong> uses mutual induction to change voltage levels. For an ideal transformer with N<sub>p</sub> primary turns and N<sub>s</sub> secondary turns: <span class="formula-inline">V<sub>s</sub>/V<sub>p</sub> = N<sub>s</sub>/N<sub>p</sub> = I<sub>p</sub>/I<sub>s</sub></span>. Step-up: N<sub>s</sub> &gt; N<sub>p</sub> (increases voltage, decreases current); step-down: N<sub>s</sub> &lt; N<sub>p</sub>. Real transformers have losses from eddy currents, hysteresis, and resistance heating.</p>
+
+<div class="tip">
+<strong>Key AC Circuit Tips</strong>
+<ul>
+<li>Capacitors block DC but pass AC (smaller X<sub>C</sub> at higher frequency).</li>
+<li>Inductors pass DC easily but oppose AC (larger X<sub>L</sub> at higher frequency).</li>
+<li>Wattless current: in a pure L or C circuit, average power = 0 because cosφ = 0.</li>
+<li>Power is only dissipated in resistance, not in ideal L or C.</li>
+<li>For a transformer, always state input on primary side and output on secondary side.</li>
+</ul>
+</div>
+
+<h2>Unit V: Electromagnetic Waves <span class="unit-marks">~4 marks</span></h2>
+<p>In 1865, James Clerk Maxwell unified electricity, magnetism, and optics by predicting the existence of electromagnetic waves — self-sustaining oscillating electric and magnetic fields that travel through space at the speed of light. This was one of the greatest intellectual achievements in the history of science.</p>
+
+<h3>Maxwell's Displacement Current</h3>
+<p>Ampere's Law worked perfectly for steady currents. But Maxwell noticed an inconsistency when applied to a charging capacitor: current flows in the wires but not between the plates, yet a magnetic field clearly exists there. Maxwell introduced the displacement current <span class="formula-inline">I<sub>d</sub> = ε<sub>0</sub> dΦ<sub>E</sub>/dt</span> to complete the picture. This modifies Ampere's Law to:</p>
+<div class="formula">∮ B→ · dℓ→ = μ<sub>0</sub>(I + I<sub>d</sub>) = μ<sub>0</sub>I + μ<sub>0</sub>ε<sub>0</sub> dΦ<sub>E</sub>/dt</div>
+
+<h3>Properties of EM Waves</h3>
+<ul>
+<li>EM waves are transverse: E→ and B→ are perpendicular to each other and to the direction of propagation.</li>
+<li>They travel in vacuum at speed <span class="formula-inline">c = 1/√(μ<sub>0</sub>ε<sub>0</sub>) = 3 × 10<sup>8</sup> m/s</span>.</li>
+<li>At every point, <span class="formula-inline">E<sub>0</sub>/B<sub>0</sub> = c</span>.</li>
+<li>They carry both energy and momentum but do not require a medium (they travel through vacuum).</li>
+<li>Intensity (average power per unit area): <span class="formula-inline">I = ½cε<sub>0</sub>E<sub>0</sub>²</span>.</li>
+</ul>
+
+<div class="img-placeholder">[ Diagram: EM wave — perpendicular E and B fields oscillating along propagation direction ]</div>
+<p class="caption">An electromagnetic wave: the electric field (E) and magnetic field (B) oscillate perpendicular to each other and to the direction of propagation.</p>
+
+<h3>The Electromagnetic Spectrum</h3>
+<table>
+<tr><th>Type</th><th>Wavelength Range</th><th>Source / Use</th></tr>
+<tr><td>Radio Waves</td><td>&gt; 0.1 m</td><td>Oscillating circuits; broadcasting, radar</td></tr>
+<tr><td>Microwaves</td><td>1 mm – 0.1 m</td><td>Klystron, magnetron; microwave ovens, satellite communication</td></tr>
+<tr><td>Infrared</td><td>700 nm – 1 mm</td><td>Hot bodies; remote controls, thermal imaging</td></tr>
+<tr><td>Visible Light</td><td>400 – 700 nm</td><td>Excited atoms; human vision</td></tr>
+<tr><td>Ultraviolet</td><td>1 – 400 nm</td><td>Sun, UV lamps; sterilisation, photography</td></tr>
+<tr><td>X-rays</td><td>0.01 – 10 nm</td><td>X-ray tubes, synchrotrons; medical imaging</td></tr>
+<tr><td>Gamma Rays</td><td>&lt; 0.01 nm</td><td>Radioactive nuclei; cancer treatment</td></tr>
+</table>
+
+<h2>Unit VI: Optics — Ray Optics and Wave Optics <span class="unit-marks">~14 marks</span></h2>
+<p>Optics (Chapters 9 &amp; 10) is the study of light and its interactions with matter. It is split into ray (geometric) optics — which treats light as rays obeying simple reflection and refraction laws — and wave optics — which explains interference, diffraction, and polarisation using the wave nature of light. This unit carries high combined marks and contains many derivation-based questions.</p>
+
+<h3>Chapter 9 — Ray Optics and Optical Instruments</h3>
+<p>Reflection at a curved mirror follows the mirror formula:</p>
+<div class="formula">1/v + 1/u = 1/f = 2/R</div>
+<p>where u = object distance, v = image distance, f = focal length, R = radius of curvature. Linear magnification: <span class="formula-inline">m = −v/u</span>. <strong>Sign convention:</strong> distances measured from the pole of the mirror; distances in the direction of incident light are positive.</p>
+<p>Refraction occurs when light passes from one medium to another. <strong>Snell's Law:</strong></p>
+<div class="formula">n<sub>1</sub>sinθ<sub>1</sub> = n<sub>2</sub>sinθ<sub>2</sub> &nbsp;⇒&nbsp; sin i / sin r = n<sub>2</sub>/n<sub>1</sub> = <sub>1</sub>μ<sub>2</sub></div>
+<p><strong>Total Internal Reflection (TIR)</strong> occurs when light travels from denser to rarer medium and the angle of incidence exceeds the critical angle <span class="formula-inline">θ<sub>c</sub> = sin<sup>−1</sup>(n<sub>2</sub>/n<sub>1</sub>)</span>. TIR is exploited in optical fibres, diamonds, and binoculars.</p>
+<p>For a thin lens, the lens maker's equation and lens formula are:</p>
+<div class="formula">1/f = (n − 1)(1/R<sub>1</sub> − 1/R<sub>2</sub>) &nbsp;&nbsp;and&nbsp;&nbsp; 1/v − 1/u = 1/f</div>
+<p><strong>Power of a lens:</strong> <span class="formula-inline">P = 1/f</span> (f in metres), measured in Dioptres (D). For lenses in contact: <span class="formula-inline">P = P<sub>1</sub> + P<sub>2</sub></span>.</p>
+<table>
+<tr><th>Optical Instrument</th><th>Key Formula</th><th>Magnification (normal adjustment)</th></tr>
+<tr><td>Simple Microscope</td><td>Uses convex lens as magnifier</td><td>m = 1 + D/f (D = 25 cm)</td></tr>
+<tr><td>Compound Microscope</td><td>Objective + eyepiece in series</td><td>m = m<sub>o</sub> × m<sub>e</sub> = (L/f<sub>o</sub>) × (D/f<sub>e</sub>)</td></tr>
+<tr><td>Astronomical Telescope</td><td>Refracting; objective large f<sub>o</sub></td><td>m = −f<sub>o</sub>/f<sub>e</sub></td></tr>
+<tr><td>Reflecting Telescope</td><td>Concave mirror as objective</td><td>No chromatic aberration</td></tr>
+</table>
+
+<h3>Chapter 10 — Wave Optics</h3>
+<p>Wave optics describes phenomena that ray optics cannot: interference, diffraction, and polarisation. <strong>Huygen's Principle</strong> states that every point on a wavefront acts as a secondary source of spherical wavelets; the new wavefront is the tangent envelope of these wavelets.</p>
+
+<h4>Young's Double Slit Experiment (YDSE)</h4>
+<p>Two coherent sources separated by distance d, placed at distance D from screen, produce bright fringes (constructive interference) and dark fringes (destructive interference). Fringe width:</p>
+<div class="formula">β = λD/d</div>
+<p>Position of n-th bright fringe: <span class="formula-inline">y<sub>n</sub> = nλD/d</span>. Position of n-th dark fringe: <span class="formula-inline">y<sub>n</sub> = (2n − 1)λD/(2d)</span>. The intensity distribution is <span class="formula-inline">I = 4I<sub>0</sub>cos²(δ/2)</span> where δ is the phase difference.</p>
+
+<div class="img-placeholder">[ Diagram: Double-slit interference fringes and single-slit diffraction pattern ]</div>
+<p class="caption">Double-slit interference pattern (bottom): evenly spaced bright fringes modulated by the single-slit diffraction envelope (top). The central maximum is brightest.</p>
+
+<h4>Single Slit Diffraction</h4>
+<p>A slit of width a produces a central maximum of width 2λD/a and minima at <span class="formula-inline">a sinθ = mλ</span> (m = ±1, ±2, …). The central maximum is twice as wide as the secondary maxima.</p>
+
+<h4>Polarisation</h4>
+<p>Light is a transverse wave. Natural (unpolarised) light has E→ oscillating in all directions perpendicular to propagation. A Polaroid transmits only one plane of oscillation. <strong>Malus's Law:</strong> <span class="formula-inline">I = I<sub>0</sub>cos²θ</span>, where θ is the angle between the polariser and analyser transmission axes. <strong>Brewster's Law:</strong> At the polarising angle θ<sub>B</sub>, reflected light is completely polarised: <span class="formula-inline">tanθ<sub>B</sub> = n</span>.</p>
+
+<div class="tip">
+<strong>YDSE vs Single Slit: Don't Confuse Them</strong>
+<p>In YDSE, all bright fringes (including central) have equal intensity. In single-slit diffraction, the central maximum is ~21× more intense than secondary maxima. When a slit width becomes comparable to the wavelength, diffraction dominates and you see fewer, wider fringes. When the slit is much wider than λ, diffraction effects diminish and you approach geometric (ray) optics.</p>
+</div>
+
+<h2>Unit VII: Dual Nature of Radiation and Matter <span class="unit-marks">12 marks</span></h2>
+<p>By the late 19th century, experiments showed that light couldn't be purely a wave (photoelectric effect) and that matter couldn't be purely particle-like (electron diffraction). The resolution was profound: light and matter both have wave-particle duality. This unit (Chapter 11) introduced quantum mechanics to the world.</p>
+
+<h3>The Photoelectric Effect</h3>
+<p>When light of sufficient frequency shines on a metal surface, electrons are emitted. Einstein's explanation (1905, Nobel Prize 1921): light consists of photons, each of energy <span class="formula-inline">E = hν</span> (where <span class="formula-inline">h = 6.626 × 10<sup>−34</sup> J s</span> is Planck's constant). An electron absorbs one photon; if hν exceeds the work function φ<sub>0</sub> (minimum energy to free the electron), the electron is emitted with maximum kinetic energy:</p>
+<div class="formula">K<sub>max</sub> = hν − φ<sub>0</sub> = eV<sub>0</sub></div>
+<p>where V<sub>0</sub> is the stopping potential (minimum retarding voltage to stop all emitted electrons). Key experimental observations:</p>
+<ol>
+<li>Emission starts only above a threshold frequency <span class="formula-inline">ν<sub>0</sub> = φ<sub>0</sub>/h</span>, regardless of intensity.</li>
+<li>K<sub>max</sub> depends on frequency, not intensity.</li>
+<li>Emission is instantaneous (&lt; 10<sup>−9</sup> s).</li>
+</ol>
+<p>All three facts are inconsistent with classical wave theory but perfectly explained by the photon model.</p>
+
+<h3>de Broglie Hypothesis: Matter Waves</h3>
+<p>Louis de Broglie (1924) proposed that matter, like light, has a wave character. The de Broglie wavelength of a particle with momentum p = mv is:</p>
+<div class="formula">λ = h/p = h/(mv)</div>
+<p>For an electron accelerated through potential difference V: <span class="formula-inline">λ = h/√(2meV) = 1.227/√V nm</span>. The Davisson–Germer experiment (1927) confirmed de Broglie's hypothesis by showing that electrons diffract from a crystal just like X-rays.</p>
+<table>
+<tr><th>Concept</th><th>Classical Picture</th><th>Quantum (Photon/Wave) Picture</th></tr>
+<tr><td>Nature of light</td><td>Continuous wave; energy spread uniformly</td><td>Discrete photons; E = hν</td></tr>
+<tr><td>Energy depends on</td><td>Amplitude (intensity)</td><td>Frequency (ν)</td></tr>
+<tr><td>Threshold frequency</td><td>Should not exist</td><td>Exists: ν<sub>0</sub> = φ<sub>0</sub>/h</td></tr>
+<tr><td>Time delay</td><td>Long delay expected</td><td>Instantaneous emission</td></tr>
+</table>
+
+<div class="depth">
+<strong>Why Don't We Notice Wave Properties of Macroscopic Objects?</strong>
+<p>A cricket ball of mass 0.15 kg moving at 30 m/s has a de Broglie wavelength λ = h/mv ≈ 1.5 × 10<sup>−34</sup> m — immeasurably smaller than any atom. Wave effects are only observable when λ is comparable to the size of the object or gap it encounters. This is why quantum effects are confined to the microscopic world.</p>
+</div>
+
+<h2>Unit VIII: Atoms and Nuclei <span class="unit-marks">~6 marks</span></h2>
+<p>Chapters 12 and 13 take us inside the atom — first to the electron orbits, then into the nucleus itself. These chapters connect directly to modern technology: nuclear power, radiocarbon dating, PET scans, and radiation therapy all rest on the physics explored here.</p>
+
+<h3>Chapter 12 — Atoms: The Bohr Model</h3>
+<p>Rutherford's 1911 scattering experiment established the nuclear model of the atom: a tiny, massive, positively charged nucleus surrounded by electrons. Niels Bohr (1913) added quantum postulates to explain the discrete spectrum of hydrogen. <strong>Bohr's Postulates:</strong> (1) Electrons occupy only certain allowed orbits where the angular momentum is quantised: <span class="formula-inline">mvr = nh/2π = nℏ</span>. (2) Electrons in allowed orbits do not radiate. (3) Radiation is emitted or absorbed when an electron transitions between orbits.</p>
+<p>For hydrogen (atomic number Z = 1), the key results are:</p>
+<div class="formula">r<sub>n</sub> = n²a<sub>0</sub> &nbsp;(a<sub>0</sub> = 0.529 Å) &nbsp;&nbsp;&nbsp; E<sub>n</sub> = −13.6/n² eV</div>
+<p>The ground state energy is E<sub>1</sub> = −13.6 eV (negative because the electron is bound). When an electron falls from level n<sub>2</sub> to n<sub>1</sub>, the emitted photon has frequency:</p>
+<div class="formula">ν̄ = 1/λ = R<sub>H</sub>(1/n<sub>1</sub>² − 1/n<sub>2</sub>²)</div>
+<p>where <span class="formula-inline">R<sub>H</sub> = 1.097 × 10<sup>7</sup> m<sup>−1</sup></span> is the Rydberg constant. The spectral series are: Lyman (n<sub>1</sub> = 1, UV), Balmer (n<sub>1</sub> = 2, visible), Paschen (n<sub>1</sub> = 3, IR), Brackett (n<sub>1</sub> = 4, IR), Pfund (n<sub>1</sub> = 5, IR).</p>
+
+<div class="img-placeholder">[ Diagram: Hydrogen atom energy levels — Lyman, Balmer, Paschen series transitions ]</div>
+<p class="caption">Energy levels of the hydrogen atom. Electron transitions between levels emit photons of specific energies, producing the characteristic emission spectrum. The Balmer series (transitions to n=2) falls in the visible range.</p>
+
+<h3>Chapter 13 — Nuclei: Radioactivity and Nuclear Reactions</h3>
+<p>The nucleus consists of protons and neutrons (collectively nucleons) held together by the strong nuclear force — far stronger than electromagnetic repulsion but very short-ranged (~1–3 fm). Nuclear size follows <span class="formula-inline">R = R<sub>0</sub>A<sup>1/3</sup></span> with R<sub>0</sub> ≈ 1.2 fm, A = mass number. The nuclear density (~2.3 × 10<sup>17</sup> kg/m³) is constant for all nuclei.</p>
+
+<h4>Mass Defect and Binding Energy</h4>
+<p>The actual mass of a nucleus is less than the sum of its constituent nucleon masses. This missing mass, the mass defect Δm, is converted to binding energy <span class="formula-inline">E<sub>B</sub> = Δm · c²</span> (using Einstein's E = mc²). The binding energy per nucleon (E<sub>B</sub>/A) peaks around iron-56 (~8.8 MeV/nucleon), explaining why both fusion (light nuclei fusing) and fission (heavy nuclei splitting) release energy.</p>
+
+<h4>Radioactivity</h4>
+<p>Unstable nuclei decay spontaneously. The three main types are:</p>
+<ul>
+<li><strong>Alpha (α) decay:</strong> Emission of ⁴₂He nucleus. A decreases by 4, Z decreases by 2. Least penetrating; stopped by paper.</li>
+<li><strong>Beta (β⁻) decay:</strong> Emission of electron and antineutrino; a neutron converts to a proton. Z increases by 1, A unchanged. Stopped by a few mm of aluminium.</li>
+<li><strong>Gamma (γ) decay:</strong> Emission of high-energy photon from excited nucleus. A and Z unchanged. Most penetrating; requires thick lead or concrete shielding.</li>
+</ul>
+<p>Radioactive decay follows an exponential law:</p>
+<div class="formula">N(t) = N<sub>0</sub>e<sup>−λt</sup> &nbsp;&nbsp;&nbsp; T<sub>1/2</sub> = ln2/λ = 0.693/λ</div>
+<p>where λ is the decay constant and T<sub>1/2</sub> is the half-life (time for half the nuclei to decay). Activity <span class="formula-inline">A = λN</span>, measured in Becquerel (Bq = 1 decay/s) or Curie (1 Ci = 3.7 × 10<sup>10</sup> Bq).</p>
+
+<div class="tip">
+<strong>1 a.m.u = 931.5 MeV — Memorise This</strong>
+<p>The unified atomic mass unit (1 u = 1.66 × 10<sup>−27</sup> kg) is defined as 1/12 of the mass of a carbon-12 atom. Converting using E = mc²: 1 u × c² = 931.5 MeV. Use this to quickly convert mass defect (in u) to binding energy (in MeV) without messy calculations.</p>
+</div>
+
+<h2>Unit IX: Semiconductor Devices — Diodes, Transistors and Logic Gates <span class="unit-marks">7 marks</span></h2>
+<p>Every smartphone, computer, and digital gadget runs on semiconductor physics. Chapter 14 introduces the quantum-mechanical basis of how silicon and other semiconductors work, and how tiny junctions between differently-doped materials can control enormous currents — forming the transistors that power the modern world.</p>
+
+<h3>Energy Bands and Semiconductor Types</h3>
+<p>In a solid, atomic energy levels broaden into bands. The valence band is the highest filled band; the conduction band is above it. The band gap E<sub>g</sub> separates them. For conductors: E<sub>g</sub> = 0 (bands overlap). For semiconductors: E<sub>g</sub> ≈ 0.1–3 eV (e.g., Si: 1.1 eV, Ge: 0.7 eV). For insulators: E<sub>g</sub> &gt; 3 eV.</p>
+<p>An <strong>intrinsic semiconductor</strong> (pure crystal) has equal numbers of electrons (n) in the conduction band and holes (p) in the valence band: <span class="formula-inline">n = p = n<sub>i</sub></span>, where n<sub>i</sub> increases sharply with temperature. <strong>Doping</strong> adds impurities: adding pentavalent atoms (P, As) creates n-type (extra electrons); adding trivalent atoms (B, In) creates p-type (extra holes). In both cases, <span class="formula-inline">np = n<sub>i</sub>²</span> at equilibrium.</p>
+
+<h3>The p-n Junction and Diode</h3>
+<p>When p-type and n-type materials are joined, electrons diffuse to the p-side and holes diffuse to the n-side, leaving behind charged ions. This creates a <strong>depletion region</strong> with a built-in electric field (contact potential V<sub>0</sub> ≈ 0.6–0.7 V for Si) that opposes further diffusion. In <strong>forward bias</strong> (p connected to +), the barrier decreases and current flows easily. In <strong>reverse bias</strong> (p connected to −), the barrier increases and only a tiny reverse saturation current flows until breakdown.</p>
+
+<div class="img-placeholder">[ Diagram: p-n junction diode with depletion region and circuit symbol ]</div>
+<p class="caption">A p-n junction diode. The depletion region acts as a barrier. Forward bias reduces this barrier; reverse bias increases it, giving the diode its one-way current property.</p>
+
+<p><strong>Rectification:</strong> A diode converts AC to DC. In a half-wave rectifier, only one half-cycle passes. In a full-wave rectifier (bridge circuit with 4 diodes), both halves are rectified. A <strong>Zener diode</strong> is specially doped to undergo controlled breakdown at a precise Zener voltage V<sub>Z</sub>; it is used in voltage regulators to maintain constant output voltage.</p>
+
+<h3>Transistors and Logic Gates</h3>
+<p>A bipolar junction transistor (BJT) has three doped regions: <strong>Emitter</strong> (heavily doped), <strong>Base</strong> (very thin, lightly doped), and <strong>Collector</strong>. In the common-emitter (CE) configuration, a small base current I<sub>B</sub> controls a much larger collector current I<sub>C</sub>. The current gain <span class="formula-inline">β = I<sub>C</sub>/I<sub>B</sub></span> is typically 50–300. The transistor acts as an amplifier (in active region) or switch (in saturation/cut-off). Voltage gain of CE amplifier: <span class="formula-inline">A<sub>v</sub> = −β R<sub>C</sub>/R<sub>in</sub></span>.</p>
+
+<table>
+<tr><th>Logic Gate</th><th>Boolean Expression</th><th>Output Rule</th></tr>
+<tr><td>NOT</td><td>Y = Ā</td><td>Output is complement of input</td></tr>
+<tr><td>AND</td><td>Y = A · B</td><td>Output 1 only if both inputs are 1</td></tr>
+<tr><td>OR</td><td>Y = A + B</td><td>Output 1 if at least one input is 1</td></tr>
+<tr><td>NAND</td><td>Y = (A · B)‾</td><td>Output 0 only if both inputs are 1</td></tr>
+<tr><td>NOR</td><td>Y = (A + B)‾</td><td>Output 1 only if both inputs are 0</td></tr>
+</table>
+
+<div class="tip">
+<strong>NAND and NOR are Universal Gates</strong>
+<p>Any logic function can be built using only NAND gates (or only NOR gates). Using just NAND: NOT A = A NAND A; A AND B = (A NAND B) NAND (A NAND B); A OR B = (A NAND A) NAND (B NAND B). This is crucial in digital IC design because it means a chip needs only one type of gate structure.</p>
+</div>
+
+<div class="depth">
+<strong>Optoelectronic Devices</strong>
+<p>For a photodiode or LED, the relevant photon energy is <span class="formula-inline">λ = hc/E<sub>g</sub></span>. LEDs emit light when electrons recombine with holes across the band gap; solar cells absorb photons and generate electron–hole pairs.</p>
+</div>
+
+<div class="pagebreak"></div>
+<h2>Exam Strategy, High-Weightage Derivations &amp; Formula Quick-Reference</h2>
+<p>Class 12 Physics board exams consistently reward students who (a) understand concepts deeply enough to apply them to new situations, (b) know which derivations are asked repeatedly, and (c) present solutions clearly with diagrams and proper units. Use this final section as your revision checklist.</p>
+
+<h3>Must-Know Derivations (5-mark questions)</h3>
+<ol>
+<li>Electric field due to a dipole on axial and equatorial positions</li>
+<li>Gauss's Law application: field due to uniformly charged spherical shell</li>
+<li>Drift velocity and resistance: deriving R = ρL/A from microscopic view</li>
+<li>Magnetic field on axis of circular loop using Biot–Savart Law</li>
+<li>Faraday's Law: EMF of a rotating rectangular coil in a uniform magnetic field</li>
+<li>Lens Maker's Equation using refraction at two spherical surfaces</li>
+<li>Young's Double Slit: fringe width derivation</li>
+<li>Bohr's model: derivation of r<sub>n</sub> and E<sub>n</sub> for hydrogen</li>
+<li>de Broglie wavelength for an accelerated electron</li>
+<li>Transistor as amplifier in CE configuration with voltage gain derivation</li>
+</ol>
+
+<h3>Ultimate Formula Quick-Reference</h3>
+<table>
+<tr><th>Chapter</th><th>Formula</th><th>Symbol Guide</th></tr>
+<tr><td>Coulomb's Law</td><td>F = k q<sub>1</sub>q<sub>2</sub>/r²</td><td>k = 9 × 10⁹ N m² C⁻²</td></tr>
+<tr><td>Electric Field (point charge)</td><td>E = kq/r²</td><td>r = distance from charge</td></tr>
+<tr><td>Capacitance (parallel plate)</td><td>C = Kε<sub>0</sub>A/d</td><td>K = dielectric constant</td></tr>
+<tr><td>Ohm's Law</td><td>V = IR</td><td>R = resistance in Ω</td></tr>
+<tr><td>Magnetic Force on current</td><td>F = BIL sinθ</td><td>L = length of conductor</td></tr>
+<tr><td>Solenoid field</td><td>B = μ<sub>0</sub>nI</td><td>n = turns per metre</td></tr>
+<tr><td>Induced EMF</td><td>ε = −N dΦ/dt</td><td>N = number of turns</td></tr>
+<tr><td>RLC Impedance</td><td>Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²)</td><td>X<sub>L</sub> = ωL, X<sub>C</sub> = 1/ωC</td></tr>
+<tr><td>Lens Formula</td><td>1/v − 1/u = 1/f</td><td>Sign convention: incident light → +ve</td></tr>
+<tr><td>YDSE Fringe Width</td><td>β = λD/d</td><td>D = screen distance, d = slit separation</td></tr>
+<tr><td>Photoelectric Effect</td><td>K<sub>max</sub> = hν − φ<sub>0</sub></td><td>h = 6.626 × 10⁻³⁴ J s</td></tr>
+<tr><td>de Broglie Wavelength</td><td>λ = h/mv</td><td>p = mv = momentum</td></tr>
+<tr><td>Bohr Energy Level</td><td>E<sub>n</sub> = −13.6/n² eV</td><td>n = principal quantum number</td></tr>
+<tr><td>Radioactive Decay</td><td>N = N<sub>0</sub>e<sup>−λt</sup></td><td>T<sub>1/2</sub> = 0.693/λ</td></tr>
+<tr><td>Transistor Current Gain</td><td>β = I<sub>C</sub>/I<sub>B</sub></td><td>Also: α = I<sub>C</sub>/I<sub>E</sub>; β = α/(1 − α)</td></tr>
+</table>
+
+<p class="note">End of guide. To print to PDF: A4 paper, margins 18mm/16mm, enable "Background graphics" so the shaded boxes appear.</p>
+
+</body>
+</html>
